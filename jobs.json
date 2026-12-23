@@ -1,0 +1,1818 @@
+{
+  "generated_at": "2026-12-23T20:07:29.330Z",
+  "took_ms": 609,
+  "total_pulled": 532,
+  "total_unique": 522,
+  "sources": [
+    {
+      "name": "Remotive",
+      "ok": true,
+      "count": 12
+    },
+    {
+      "name": "Arbeitnow",
+      "ok": true,
+      "count": 300
+    },
+    {
+      "name": "Jobicy",
+      "ok": true,
+      "count": 100
+    },
+    {
+      "name": "Himalayas",
+      "ok": true,
+      "count": 20
+    },
+    {
+      "name": "RemoteOK",
+      "ok": true,
+      "count": 100
+    }
+  ],
+  "jobs": [
+    {
+      "source": "Remotive",
+      "source_url": "https://remotive.com",
+      "id": "remotive-2091165",
+      "title": "Full-Stack Developer",
+      "company": "Fluence International, Inc.",
+      "location": "Worldwide",
+      "remote": true,
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "posted_at": "2026-11-29T16:56:57.000Z",
+      "description": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely with and report to our Senior AI & Design Lead to turn product requirements into robust, secure, and well-documented applications, as well as maintain existing one",
+      "tags": [
+        "admin",
+        "api",
+        "AWS",
+        "backend",
+        "cloud",
+        "docker",
+        "frontend",
+        "fullstack",
+        "javascript",
+        "react",
+        "security",
+        "UI/UX",
+        "AI/ML",
+        "automation",
+        "documentation"
+      ],
+      "employment": "contract",
+      "salary": "$3.5k–$5k/month",
+      "category": "Software Development",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 118,
+      "matched": [
+        "frontend",
+        "react",
+        "next.js",
+        "javascript",
+        "typescript",
+        "ui",
+        "ux",
+        "ai"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-medior-ai-engineer-naarden-219280",
+      "title": "Junior/Medior AI Engineer",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/junior-medior-ai-engineer-naarden-219280",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Innovatie, elke dag Maak kennis met Yellowtail Conclusion. Al 20 jaar bouwen wij state-of-the-art IT-oplossingen en lopen we voorop in technologische vernieuwing. Wij zijn al jaren frontrunner op het gebied van moderne IT-architecturen, digitale platforms en pakken nu dezelfde rol op de ontwikkelingen rondom AI. AI is voor ons geen experiment aan de zijlijn maar een strategisch speerpunt. We bouwe",
+      "tags": [
+        "Yellowtail"
+      ],
+      "employment": "Entry, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 89,
+      "matched": [
+        "front-end",
+        "ai",
+        "machine learning",
+        "llm",
+        "python",
+        "junior",
+        "intern"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-medior-ai-consultant-naarden-125682",
+      "title": "Junior/Medior AI Consultant",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/junior-medior-ai-consultant-naarden-125682",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Innovatie, elke dag Maak kennis met Yellowtail Conclusion, dé IT Consultancy expert die al 20 jaar lang succesvolle IT-oplossingen biedt aan toonaangevende Nederlandse banken, verzekeraars, (semi)overheidsinstanties en financieel adviseurs. Wij hebben een bewezen staat van dienst in IT. Met innovatie in ons DNA en een gezond portie lef, gaan wij de uitdaging aan om Artificial Intelligence in de fi",
+      "tags": [
+        "Yellowtail"
+      ],
+      "employment": "Entry, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 79,
+      "matched": [
+        "frontend",
+        "front-end",
+        "ai",
+        "junior",
+        "remote"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-ai-consultant-naarden-151560",
+      "title": "Junior AI Consultant",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/junior-ai-consultant-naarden-151560",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Innovatie, elke dag Maak kennis met Yellowtail Conclusion, dé IT Consultancy expert die al 20 jaar lang succesvolle IT-oplossingen biedt aan toonaangevende Nederlandse banken, verzekeraars, (semi)overheidsinstanties en financieel adviseurs. Wij hebben een bewezen staat van dienst in IT. Met innovatie in ons DNA en een gezond portie lef, gaan wij de uitdaging aan om Artificial Intelligence in de fi",
+      "tags": [
+        "Yellowtail"
+      ],
+      "employment": "Entry, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 79,
+      "matched": [
+        "frontend",
+        "front-end",
+        "ai",
+        "junior",
+        "remote"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-data-annotation-contributor-eea-based-berlin-204071",
+      "title": "Data Annotation Contributor - EEA Based",
+      "company": "Lightly AG",
+      "location": "Remote · Berlin",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/lightly-ag/data-annotation-contributor-eea-based-berlin-204071",
+      "posted_at": "2026-12-23T16:30:44.000Z",
+      "description": "Lightly AG is a Zurich-based AI company and ETH/HSG spin-off, backed by Y Combinator and top-tier investors. Our machine learning and computer vision technology is trusted by global leaders in autonomous driving, medical imaging, and visual inspection. We are looking for experienced data annotation contributors for an upcoming project involving confidential image datasets and strict security requi",
+      "tags": [
+        "Remote",
+        "Data Processing",
+        "Data Engineer"
+      ],
+      "employment": "Freelancer / independent contractor, freelance, professional / experienced",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 75,
+      "matched": [
+        "ai",
+        "machine learning",
+        "data annotation",
+        "annotation",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-front-end-developer-naarden-194654",
+      "title": "Front end Developer",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/front-end-developer-naarden-194654",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Development vanuit een breder perspectief Hoe gaaf is het om oplossingen te bouwen die direct effect hebben op het financiële leven van jou, je buurman, je broer, je neef, je ouders, you name it. Bij Yellowtail sta jij aan de basis hiervan. We bouwen aan oplossingen voor pensioenen, hypotheken, leningen maar ook voor de overheid. Grote klanten zoals Aegon en ABN Amro maken inmiddels gebruiken van ",
+      "tags": [
+        "Development"
+      ],
+      "employment": "Experienced, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 73,
+      "matched": [
+        "front-end",
+        "front end",
+        "react",
+        "typescript",
+        "junior"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170839",
+      "title": "Machine Learning Engineer, PhD Intern",
+      "company": "Instacart",
+      "location": "USA",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170839-machine-learning-engineer-phd-intern",
+      "posted_at": "2026-12-23T12:06:49.000Z",
+      "description": "We're transforming the grocery industry At Instacart , we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that ",
+      "tags": [
+        "Data Science & Analytics",
+        "Internship"
+      ],
+      "employment": "Internship",
+      "salary": "",
+      "category": "Data Science & Analytics",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 68,
+      "matched": [
+        "ai",
+        "machine learning",
+        "llm",
+        "intern"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Himalayas",
+      "source_url": "https://himalayas.app",
+      "id": "himalayas-https://himalayas.app/companies/the-branding-people-sdn-bhd/jobs/full-stack-developer-ai-automation-the-branding-people-sdn-bhd",
+      "title": "Full-Stack Developer (AI & Automation)",
+      "company": "The Branding People Sdn Bhd",
+      "location": "Malaysia",
+      "remote": true,
+      "url": "https://himalayas.app/companies/the-branding-people-sdn-bhd/jobs/full-stack-developer-ai-automation",
+      "posted_at": "2026-12-23T18:17:51.000Z",
+      "description": "We are looking for an experienced Full-Stack Developer to build and scale the automation platform behind our organic search (SEO) and performance marketing operations. You will work across the entire system, including backend services, data pipelines, third-party integrations, AI-driven content generation, and internal dashboards that our marketing teams rely on daily. The ideal candidate is a han",
+      "tags": [
+        "Mid-level",
+        "Developer",
+        "Full-Stack-Developer",
+        "Software-Engineer",
+        "Backend-Engineer",
+        "PHP-Developer"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "Developer",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 62,
+      "matched": [
+        "ai",
+        "llm",
+        "prompt",
+        "automation",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-forward-deployed-engineer-ecommerce-ki-munich-96937",
+      "title": "Junior Forward Deployed Engineer (m/w/d) eCommerce & KI",
+      "company": "Adam Matheis GmbH & Co. KG",
+      "location": "Munich",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/adam-matheis-gmbh-co-kg/junior-forward-deployed-engineer-ecommerce-ki-munich-96937",
+      "posted_at": "2026-12-23T13:31:06.000Z",
+      "description": "Um was geht’s? Schlafgut, sind das nicht die mit den Spannbettlaken? Genau die. Dazu kommt FourZed, unsere zweite Marke rund um guten Schlaf. Bei uns sitzt du nicht am Ende einer Ticketliste. Du gehst dorthin, wo es hakt: in den Kundenservice, ins Lager, zu den Marktplätzen, ins Marketing. Du schaust dir an, wie dort gearbeitet wird, baust eine Lösung und bleibst dran, bis das Team sie wirklich nu",
+      "tags": [
+        "Web Development"
+      ],
+      "employment": "berufseinstieg",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 62,
+      "matched": [
+        "javascript",
+        "typescript",
+        "python",
+        "automation",
+        "junior"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139369",
+      "title": "Frontend Engineer",
+      "company": "Airalo",
+      "location": "UK Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-frontend-engineer-airalo-1139369",
+      "posted_at": "2026-12-21T17:40:07.000Z",
+      "description": "Help Us Build The Future of Travel At Airalo, we're making it easier for people to stay connected wherever they travel. As the world's first eSIM store, we help millions of travelers access affordable mobile data in 200+ countries and regions around the world. Today, we're a team of 400+ people across 60+ countries, building a product used by travelers every day. We've grown quickly, but we've wor",
+      "tags": [
+        "programming"
+      ],
+      "employment": "",
+      "salary": "$72400–108600",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 61,
+      "matched": [
+        "frontend",
+        "javascript",
+        "css",
+        "ui",
+        "ux",
+        "ai",
+        "prompt",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Remotive",
+      "source_url": "https://remotive.com",
+      "id": "remotive-2091138",
+      "title": "Senior React Full-stack Developer",
+      "company": "Lemon.io",
+      "location": "USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East)",
+      "remote": true,
+      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+      "posted_at": "2026-12-18T15:17:18.000Z",
+      "description": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us. What you get Competitive rate, based on your seniority and skills We find the projects. No client hunting or rate negotiations. We match you manually based on your",
+      "tags": [
+        ".Net",
+        "android",
+        "AWS",
+        "C++",
+        "fullstack",
+        "golang",
+        "ios",
+        "java",
+        "magento",
+        "node.js",
+        "php",
+        "python",
+        "react",
+        "react js",
+        "ruby/rails"
+      ],
+      "employment": "full time",
+      "salary": "",
+      "category": "Software Development",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 61,
+      "matched": [
+        "front-end",
+        "react",
+        "next.js",
+        "typescript",
+        "ui",
+        "ux",
+        "ai",
+        "machine learning"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Remotive",
+      "source_url": "https://remotive.com",
+      "id": "remotive-1680495",
+      "title": "Remote Office Assistant",
+      "company": "Coalition Technologies",
+      "location": "Worldwide",
+      "remote": true,
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "posted_at": "2026-12-11T18:18:13.000Z",
+      "description": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow within a fast-paced remote work environment. As an Offi",
+      "tags": [
+        "CSS",
+        "excel",
+        "frontend",
+        "git",
+        "html",
+        "illustrator",
+        "magento",
+        "photoshop",
+        "php",
+        "shopify",
+        "wordpress",
+        "MySQL",
+        "startup",
+        "responsive",
+        "themes"
+      ],
+      "employment": "full time",
+      "salary": "$35,3k- $52k",
+      "category": "Marketing",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 58,
+      "matched": [
+        "frontend",
+        "html",
+        "css",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-business-automation-ai-manager-all-genders-munchen-434433",
+      "title": "Business Automation & AI Manager (all genders)",
+      "company": "Foodji GmbH",
+      "location": "München, Bayern, Deutschland",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/business-automation-ai-manager-all-genders-munchen-434433",
+      "posted_at": "2026-12-23T12:31:46.000Z",
+      "description": "Automating the future and building the systems that make Foodji scale Automation & AI sind dein Spielfeld und du weißt genau, wie man sie in echten Mehrwert verwandelt. Du bringst Struktur in komplexe Prozesse, denkst in Lösungen statt in Problemen und sorgst dafür, dass unsere Systeme nicht nur laufen, sondern mit uns wachsen. Der Bau unseres eigenen Foodji OS, das Operations & GTM steuert, ist g",
+      "tags": [
+        "Strategy & Innovation"
+      ],
+      "employment": "Experienced, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 57,
+      "matched": [
+        "javascript",
+        "ai",
+        "python",
+        "automation",
+        "n8n"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139357",
+      "title": "Sr. Automation QA Engineer",
+      "company": "Thomson Reuters",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-automation-qa-engineer-thomson-reuters-1139357",
+      "posted_at": "2026-12-21T04:40:09.000Z",
+      "description": "Job Description Are you passionate about the chance to bring your automation and quality assurance experience to a world class organization that is leading the way in both content and technology to serve and protect our citizens home and abroad? Do you have the skills necessary to deliver high-quality client solutions? Then Thomson Reuters Special Services (TRSS) is looking for you! As a Sr. Autom",
+      "tags": [
+        "product"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 56,
+      "matched": [
+        "frontend",
+        "javascript",
+        "typescript",
+        "ai",
+        "python",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-projektmanagerin-category-marketing-ai-automation-magenwil-217328",
+      "title": "Projektmanager:in Category Marketing – AI & Automation",
+      "company": "Brack.Alltron AG",
+      "location": "Mägenwil, Aargau, Schweiz",
+      "remote": false,
+      "url": "https://www.arbeitnow.ch/jobs/companies/brackalltron-ag/projektmanagerin-category-marketing-ai-automation-magenwil-217328",
+      "posted_at": "2026-12-23T15:31:34.000Z",
+      "description": "Mit der neuen Plattform Commercial Growth bündeln wir bei Brack.Alltron Sourcing & Supplier Development, Category Marketing und Growth Intelligence unter einem Dach. Unser Ziel: Wir wollen unser Sortiment vervielfachen und es wirksam vermarkten, ohne dass Teams und Kosten im gleichen Mass mitwachsen. Im Category Marketing entscheidet sich, ob aus Sortiment auch Umsatz wird: Hier entstehen Deals, K",
+      "tags": [
+        "Commercial Growth​"
+      ],
+      "employment": "Experienced, parttime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 54,
+      "matched": [
+        "ai",
+        "prompt",
+        "automation",
+        "n8n",
+        "mena"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139400",
+      "title": "Sr. Data Scientist II, Applied AI/ML (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-data-scientist-ii-applied-ai-ml-remote-crowdstrike-1139400",
+      "posted_at": "2026-12-22T04:00:09.000Z",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffi",
+      "tags": [
+        "devops"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 54,
+      "matched": [
+        "ai",
+        "machine learning",
+        "llm",
+        "python",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-talent-acquisition-intern-paris-482396",
+      "title": "Talent Acquisition Intern",
+      "company": "Zefir",
+      "location": "Paris",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/zefir/talent-acquisition-intern-paris-482396",
+      "posted_at": "2026-12-23T15:40:25.000Z",
+      "description": "Who We Are Zefir is building an AI autopilot for home sales in Europe, starting in France. Our agent runs each sale from listing to closing. It coordinates buyers, sellers, and local brokers, manages listings across property portals, and handles the paperwork. We help homeowners sell for the best price on a timeline that works for them. We’ve raised €60 million from Sequoia Capital and other leadi",
+      "tags": [
+        "People & Talent"
+      ],
+      "employment": "Intern",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 53,
+      "matched": [
+        "ai",
+        "prompt",
+        "automation",
+        "agent",
+        "intern"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-ai-engineer-uk-london-uk-393814",
+      "title": "AI Engineer, UK",
+      "company": "Distyl",
+      "location": "London, UK",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/distyl/ai-engineer-uk-london-uk-393814",
+      "posted_at": "2026-12-23T18:40:20.000Z",
+      "description": "About Distyl AI Distyl is an applied AI technology company partnering with the world’s most ambitious institutions to rearchitect critical operations for the frontier of AI. Our customers include the largest companies in telecom, healthcare, insurance, manufacturing, consumer goods, and global social organizations. We research and deploy technologies that power AI-native operations — both for our ",
+      "tags": [
+        "Engineering"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 52,
+      "matched": [
+        "typescript",
+        "ai",
+        "llm",
+        "prompt",
+        "python",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-forward-deployed-engineer-ai-naarden-396234",
+      "title": "Junior Forward Deployed Engineer – AI",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/junior-forward-deployed-engineer-ai-naarden-396234",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Naarden | Fulltime | Wo | Junior Wil jij starten in AI en softwareontwikkeling en direct werken aan oplossingen voor klanten? Als Junior Forward Deployed Engineer bij Yellowtail Conclusion in Naarden combineer je klantcontact met het bouwen van AI-toepassingen. Via onze FDE Track krijg je trainingen en begeleiding van ervaren collega’s. Wat je leert, pas je direct toe in praktijkopdrachten en klan",
+      "tags": [
+        "Yellowtail"
+      ],
+      "employment": "Entry, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 52,
+      "matched": [
+        "ai",
+        "junior"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-software-engineer-berlin-465641",
+      "title": "(Junior) Software Engineer (m/w/d)",
+      "company": "PflegeHelfer24 GmbH",
+      "location": "Berlin",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/pflegehelfer24-gmbh/junior-software-engineer-berlin-465641",
+      "posted_at": "2026-12-23T16:00:59.000Z",
+      "description": "Competitive Salary + Equity · Berlin-Charlottenburg · 100 % vor Ort, kein Remote Wir sind aktuell sechs Entwickler. Bei uns gibt es keine Tickets und keine Meetings . Den gesamten Code schreiben AI-Agenten. Was ist dein Job? Du findest selbst heraus, was wir bauen sollten. Dafür sprichst mit Kunden, lässt dir zeigen, wie sie arbeiten, und fragst so lange nach, bis du das Problem verstanden hast. D",
+      "tags": [
+        "Software Development"
+      ],
+      "employment": "Befristeter arbeitsvertrag, berufseinstieg",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 51,
+      "matched": [
+        "ai",
+        "agent",
+        "junior",
+        "remote"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-test-automation-engineer-python-vorstellung-auf-cto-ebene-dresden-493073",
+      "title": "Test Automation Engineer – Python (m/w/d) Vorstellung auf CTO-Ebene",
+      "company": "wabcon",
+      "location": "Dresden",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/wabcon/test-automation-engineer-python-vorstellung-auf-cto-ebene-dresden-493073",
+      "posted_at": "2026-12-23T13:01:10.000Z",
+      "description": "Über das Unternehmen Für dich bedeutet Testautomatisierung mehr als die automatisierte Ausführung vorgegebener Testfälle? Du möchtest technische Zusammenhänge verstehen, geeignete Teststrategien entwickeln und mit deinem Code einen nachhaltigen Beitrag zur Qualität anspruchsvoller Produkte leisten? Für unseren Mandanten, ein technologieorientiertes Unternehmen im Bereich komplexer elektronischer S",
+      "tags": [
+        "Quality Assurance",
+        "Inspection"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 51,
+      "matched": [
+        "python",
+        "automation",
+        "mena"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139276",
+      "title": "Software Engineer III - AI SDLC Engineer (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-software-engineer-iii-ai-sdlc-engineer-remote-crowdstrike-1139276",
+      "posted_at": "2026-12-19T10:00:07.000Z",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffi",
+      "tags": [
+        "devops"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 51,
+      "matched": [
+        "ai",
+        "llm",
+        "prompt",
+        "python",
+        "agent",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-werkstudent-informatik-ki-softwareentwicklung-regensburg-427288",
+      "title": "Werkstudent Informatik – KI & Softwareentwicklung (m/w/d)",
+      "company": "Alphatrail GmbH",
+      "location": "Regensburg",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/alphatrail-gmbh/werkstudent-informatik-ki-softwareentwicklung-regensburg-427288",
+      "posted_at": "2026-12-23T14:00:50.000Z",
+      "description": "Regensburg | Werkstudent | 20 Std./Woche AI Coding, Vibe Coding, KI-Agenten: Du baust lieber mit Claude Code, Codex oder Cursor, als jede Zeile selbst zu tippen? Du hast schon mehrere eigene Projekte gebaut, arbeitest sicher mit GitHub und willst jetzt Software entwickeln, die wirklich genutzt wird ? Dann könnte diese Stelle sehr gut zu Dir passen. Wir sind Alphatrail , ein E-Commerce-Unternehmen ",
+      "tags": [
+        "Software Development"
+      ],
+      "employment": "Werkstudent, working student, hilfstätigkeit / student",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 47,
+      "matched": [
+        "javascript",
+        "typescript",
+        "html",
+        "css",
+        "ai",
+        "python",
+        "n8n"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-data-engineer-azure-databricks-data-lakehouse-zurich-448388",
+      "title": "Data Engineer – Azure Databricks / Data Lakehouse",
+      "company": "Coopers Group AG",
+      "location": "Remote · Zürich",
+      "remote": true,
+      "url": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/data-engineer-azure-databricks-data-lakehouse-zurich-448388",
+      "posted_at": "2026-12-23T11:00:41.000Z",
+      "description": "................ Für unseren Kunden in Österreich (Remote) , suchen wir eine:n erfahrene:n Data Engineer – Azure Databricks / Data Lakehouse. Deine Aufgaben: Weiterentwicklung und Optimierung einer modernen Data-Lakehouse-Plattform auf Basis von Azure Databricks Umsetzung von Data-Engineering- und AI-Engineering-Lösungen Entwicklung und Optimierung von Spark-Anwendungen für Batch- und Streaming-Ve",
+      "tags": [
+        "Remote",
+        "Data Processing",
+        "Data Engineer"
+      ],
+      "employment": "Befristeter arbeitsvertrag, contract, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 47,
+      "matched": [
+        "ai",
+        "python",
+        "remote",
+        "mena"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170812",
+      "title": "Process Automation Specialist",
+      "company": "Nebius",
+      "location": "Europe",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170812-process-automation-specialist",
+      "posted_at": "2026-12-23T09:22:52.000Z",
+      "description": "About Nebius : Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure. Built by engineers, for engineers. From large-scale GPU orchestration to i",
+      "tags": [
+        "Product & Operations",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Product & Operations",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 47,
+      "matched": [
+        "ai",
+        "python",
+        "automation",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-traineeship-maart-2027-ai-innovation-dutch-speaking-amsterdam-438188",
+      "title": "Traineeship Maart 2027: Ai & Innovation (Dutch Speaking)",
+      "company": "Bit",
+      "location": "Amsterdam, Noord-Holland, Netherlands",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/bit/traineeship-maart-2027-ai-innovation-dutch-speaking-amsterdam-438188",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Ben jij een ambitieuze AI-innovator? In ons AI-traineeship van 12 maanden dompelen we je onder in de nieuwste technieken, inzichten en vaardigheden op het gebied van kunstmatige intelligentie en innovatie. Ons doel? Een succesvolle kickstart van jouw carrière bij een van onze opdrachtgevers of in onze Bit Innovatie Studio na het traineeship. > Het volgende programma start 1 maart 2027. Tip: Sollic",
+      "tags": [
+        "Traineeship"
+      ],
+      "employment": "Entry, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 44,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-senior-front-end-developer-hoofddorp-371856",
+      "title": "Senior Front-end Developer",
+      "company": "Hiltermann Lease BV",
+      "location": "Hoofddorp, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/hiltermann-lease-bv/senior-front-end-developer-hoofddorp-371856",
+      "posted_at": "2026-12-23T18:31:35.000Z",
+      "description": "Ben jij een technisch gedreven front-end specialist met een passie voor performance, testautomatisering en conversie-optimalisatie? Werk jij graag met moderne frameworks als React, Next.js en Tailwind in TypeScript? Bij Hiltermann Lease zoeken we een Senior Front-end Developer (Online) die onze digitale klantportalen en website helpt doorontwikkelen én vernieuwen. Wat ga je doen? Als Senior Front-",
+      "tags": [
+        "Data & IT"
+      ],
+      "employment": "Mid, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 43,
+      "matched": [
+        "frontend",
+        "front-end",
+        "react",
+        "next.js",
+        "typescript",
+        "css",
+        "tailwind",
+        "ux"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170781",
+      "title": "Engineering Manager I, Creatives AI",
+      "company": "StackAdapt",
+      "location": "Canada,  USA",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170781-engineering-manager-i-creatives-ai",
+      "posted_at": "2026-12-23T09:19:46.000Z",
+      "description": "StackAdapt is the leading technology company that empowers marketers to reach, engage, and convert audiences with precision. With 465 billion automated optimizations per second, the AI-powered StackAdapt Marketing Platform seamlessly connects brand and performance marketing to drive measurable results across the entire customer journey. The most forward-thinking marketers choose StackAdapt to orch",
+      "tags": [
+        "Software Engineering",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Software Engineering",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 43,
+      "matched": [
+        "react",
+        "typescript",
+        "ai",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-data-analytics-engineer-bonn-345441",
+      "title": "Data Analytics Engineer (m/w/d)",
+      "company": "virtual7 GmbH",
+      "location": "Remote · Homeoffice",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-data-analytics-engineer-bonn-345441",
+      "posted_at": "2026-12-23T12:31:53.000Z",
+      "description": "Bei virtual7 verbinden wir unsere technologische Expertise mit einem tiefen Verständnis für die Bedürfnisse unserer Kunden. Durch maßgeschneiderte Lösungen schaffen wir einen echten Mehrwert für unsere Rahmenvertragspartner in der öffentlichen Verwaltung. Aktuell suchen wir für einen unserer Kunden einen Data Analytics Engineer (m/w/d). Projektstandort: Bonn Zeitraum: 08. Februar 2027 bis 30. Juni",
+      "tags": [
+        "Customer Cluster Defense & Public Security",
+        "Remote"
+      ],
+      "employment": "Experienced, freelance",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 42,
+      "matched": [
+        "machine learning",
+        "python",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-376347",
+      "title": "Cloud DevSecOps Engineer – Software Supply Chain Security (m/w/d)",
+      "company": "virtual7 GmbH",
+      "location": "Remote · Homeoffice",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-376347",
+      "posted_at": "2026-12-23T12:31:53.000Z",
+      "description": "Bei virtual7 verbinden wir unsere technologische Expertise mit einem tiefen Verständnis für die Bedürfnisse unserer Kunden. Durch maßgeschneiderte Lösungen schaffen wir einen echten Mehrwert für unsere Rahmenvertragspartner in der öffentlichen Verwaltung. Aktuell suchen wir für einen unserer Kunden eine:n Cloud DevSecOps Engineer – Software Supply Chain Security (m/w/d). Projektstandort: Bonn Zeit",
+      "tags": [
+        "Customer Cluster Defense & Public Security",
+        "Remote"
+      ],
+      "employment": "Experienced, freelance",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 42,
+      "matched": [
+        "python",
+        "remote",
+        "mena"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-werkstudent-marketing-content-creation-employer-branding-munchen-410852",
+      "title": "Werkstudent Marketing, Content Creation & Employer Branding (m/w/d)",
+      "company": "Franklin Institute",
+      "location": "Remote · Homeoffice",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/franklin-institute/remote-werkstudent-marketing-content-creation-employer-branding-munchen-410852",
+      "posted_at": "2026-12-23T12:31:45.000Z",
+      "description": "Über uns Wir sind ein Münchner Scale-Up, das die deutsche Weiterbildungslandschaft im Bereich KI und Tech umkrempelt. Unter unserem Dach wachsen zwei Marken parallel: Franklin Institute (B2C-Weiterbildungen für Privatpersonen, oft über Bildungsgutschein) und Franklin & Partners (B2B-Trainings und Transformationsprogramme für Unternehmen). Wir denken AI-native, prozessverliebt und unternehmerisch –",
+      "tags": [
+        "People Team/HR",
+        "Remote"
+      ],
+      "employment": "Student college, parttime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 42,
+      "matched": [
+        "ai",
+        "remote",
+        "mena"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Remotive",
+      "source_url": "https://remotive.com",
+      "id": "remotive-2069746",
+      "title": "Tech Lead Full-Stack Rails Engineer",
+      "company": "Mitre Media",
+      "location": "USA, Canada, USA timezones",
+      "remote": true,
+      "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+      "posted_at": "2026-12-14T18:34:41.000Z",
+      "description": "About Mitre Media Mitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel data insights and visually rich user experiences. For over a decade, we’ve served individual investors, financial advisors, and top asset managers like BlackRock and Vanguard through our premium data,",
+      "tags": [
+        "api",
+        "CSS",
+        "docker",
+        "elasticsearch",
+        "fullstack",
+        "html",
+        "javascript",
+        "kubernetes",
+        "postgresql",
+        "react",
+        "ror",
+        "ruby/rails",
+        "AI/ML",
+        "CAD",
+        "advertising"
+      ],
+      "employment": "full time",
+      "salary": "$170k - $200k",
+      "category": "Software Development",
+      "method": "email",
+      "email": "jobs@mitremedia.com",
+      "note": "Send your CV by email",
+      "score": 42,
+      "matched": [
+        "front-end",
+        "react",
+        "javascript",
+        "html",
+        "css",
+        "tailwind",
+        "ai",
+        "llm"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-ai-engineer-hf-paris-182643",
+      "title": "AI Engineer - HF",
+      "company": "Hubvisory",
+      "location": "Paris, Île-de-France, France",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/hubvisory/ai-engineer-hf-paris-182643",
+      "posted_at": "2026-12-23T18:31:34.000Z",
+      "description": "Envie de construire des produits IA concrets qui ont un vrai impact ? 🤖 Rejoins Hubvisory et accompagne nos clients grands comptes dans la conception et le déploiement de solutions IA innovantes. 🎯 Ton rôle : En tant qu’ AI Engineer , tu interviens au cœur des projets pour concevoir, développer et industrialiser des solutions d’intelligence artificielle à forte valeur ajoutée. Tu travailles en é",
+      "tags": [
+        "IA"
+      ],
+      "employment": "Mid, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "ai",
+        "llm",
+        "prompt",
+        "python"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-ai-translation-quality-reviewer-french-italian-independent-contractor-germany-351736",
+      "title": "AI Translation Quality Reviewer - French & Italian (Independent Contractor)",
+      "company": "Cloudfactory",
+      "location": "Remote · Germany",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/cloudfactory/remote-ai-translation-quality-reviewer-french-italian-independent-contractor-germany-351736",
+      "posted_at": "2026-12-23T18:20:07.000Z",
+      "description": "Who we are At CloudFactory, we are a mission-driven team passionate about unlocking the disruptive potential of AI for the world. By combining advanced technology with a global network of talented experts, we make unusable data usable and inference reliable and trustworthy, driving real-world business value at scale. More than just a workplace, we're a global community founded on strong relationsh",
+      "tags": [
+        "Information Technology and Services",
+        "Operations",
+        "Remote"
+      ],
+      "employment": "Contract",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "ai",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-software-engineer-full-stack-paris-137454",
+      "title": "Software Engineer, Full-Stack",
+      "company": "Joko",
+      "location": "Paris",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/joko/software-engineer-full-stack-paris-137454",
+      "posted_at": "2026-12-23T15:40:20.000Z",
+      "description": "At Joko, our mission is to help consumers save time and money when shopping online or in-store. Founded in Paris, Joko is a tech company and certified B Corp with over 130 talents across Paris, Barcelona, and New York (and beyond). More than 7 million users already save money every day at 10,000+ merchants with Joko. From cashback and automatic coupons to price alerts, we've kept expanding our pro",
+      "tags": [
+        "Engineering"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "react",
+        "typescript",
+        "ai",
+        "agent",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-postsales-mitarbeiter-fachinformatiker-fur-systemintegration-bonn-405391",
+      "title": "Junior PostSales Mitarbeiter / Fachinformatiker für Systemintegration (m/w/d)",
+      "company": "H&G Hansen & Gieraths EDV Vertriebsgesellschaft mbH",
+      "location": "Bonn",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/hg-hansen-gieraths-edv-vertriebsgesellschaft-mbh/junior-postsales-mitarbeiter-fachinformatiker-fur-systemintegration-bonn-405391",
+      "posted_at": "2026-12-23T14:00:52.000Z",
+      "description": "Du denkst, Managed Print Services bedeutet einfach nur Drucker? Weit gefehlt! Unser achtköpfiges Manage Print Services Team ist ein eigenständiger Bereich, losgelöst vom klassischen Vertrieb, und spezialisiert auf komplexe, vielseitige Lösungen rund um gemanagte Druckumgebungen, IT-Sicherheit und Prozessoptimierung. Wir betreuen und entwickeln innovative Services für unsere Kunden – von der Konfig",
+      "tags": [
+        "Helpdesk"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufseinstieg",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "junior",
+        "mena"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-1st-level-support-specialist-kabelsketal-430426",
+      "title": "Junior 1st Level Support Specialist (m/w/d)",
+      "company": "JobRad® Loop",
+      "location": "Kabelsketal",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/jobrad-loop/junior-1st-level-support-specialist-kabelsketal-430426",
+      "posted_at": "2026-12-23T14:00:50.000Z",
+      "description": "Lust auf eine besondere Herausforderung? Es ist der erste Arbeitstag eines neuen Monats und einige neue Kolleg:innen starten. Laptops sind eingerichtet. Accounts funktionieren. Die richtigen Berechtigungen sind vergeben. Alles läuft reibungslos. Für dich selbstverständlich? Für uns auch! Als Junior 1st Level Support bei JobRad® Loop in Kabelsketal sorgst du dafür, dass unsere IT jeden Tag funktion",
+      "tags": [
+        "Helpdesk"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufseinstieg",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "junior",
+        "mena"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-werkstudent-datenschutz-compliance-munchen-79387",
+      "title": "Werkstudent Datenschutz & Compliance (m/w/d)",
+      "company": "Franklin Institute",
+      "location": "Remote · Homeoffice",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/franklin-institute/remote-werkstudent-datenschutz-compliance-munchen-79387",
+      "posted_at": "2026-12-23T12:31:45.000Z",
+      "description": "Über uns Wir sind ein Münchner Scale-Up, das die deutsche Weiterbildungslandschaft im Bereich KI und Tech umkrempelt. Unter unserem Dach wachsen zwei Marken parallel: Franklin Institute (B2C-Weiterbildungen für Privatpersonen, oft über Bildungsgutschein) und Franklin & Partners (B2B-Trainings und Transformationsprogramme für Unternehmen). Wir denken AI-native, prozessverliebt und unternehmerisch –",
+      "tags": [
+        "IT & Tech",
+        "Remote"
+      ],
+      "employment": "Student college, parttime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 41,
+      "matched": [
+        "ai",
+        "intern",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-machine-learning-computer-graphics-engineer-remote-part-full-time-junior-mid-senior-zurich-425299",
+      "title": "Machine Learning / Computer Graphics Engineer (remote part/full time) - Junior/Mid/Senior",
+      "company": "Imnoo AG",
+      "location": "Remote · Remote job",
+      "remote": true,
+      "url": "https://www.arbeitnow.ch/jobs/companies/imnoo-ag/machine-learning-computer-graphics-engineer-remote-part-full-time-junior-mid-senior-zurich-425299",
+      "posted_at": "2026-12-23T18:31:30.000Z",
+      "description": "Geometry with consequences. Deep learning on 3D CAD data where correctness translates into steel and aluminum, not pixels. The ultimate tinkerer's playground. Physical machines, shop floors, and modern cloud architectures all in one stack. Tangible impact. Your work feeds the data pipelines that power our AI quoting and calculation engines. Factories operate differently because of what you ship. H",
+      "tags": [
+        "Software Department",
+        "Remote"
+      ],
+      "employment": "Entry, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 39,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python",
+        "junior",
+        "remote"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139381",
+      "title": "AWS Developer (Remote Opportunity)",
+      "company": "Mind Computing",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-aws-developer-remote-opportunity-mind-computing-1139381",
+      "posted_at": "2026-12-21T22:20:07.000Z",
+      "description": "Mind Computing is seeking a fulltime, 100% remote AWS Developer to support a project with the Department of Veterans Affairs (VA). The ideal candidate will have hands on experience designing, developing, and implementing scalable, secure, and high-performance cloud-based applications using Amazon Web Services (AWS). This individual will bring strong expertise in AWS services, application developme",
+      "tags": [
+        "devops"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 39,
+      "matched": [
+        "machine learning",
+        "python",
+        "automation",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-data-scientist-internship-downstream-forecast-lille-upline-nord-paris-paris-309919",
+      "title": "Data Scientist - Internship - Downstream Forecast (f/m/d)",
+      "company": "Decathlontechnology",
+      "location": "Lille, Upline, Nord; Paris, Paris",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/decathlontechnology/data-scientist-internship-downstream-forecast-lille-upline-nord-paris-paris-309919",
+      "posted_at": "2026-12-23T18:55:35.000Z",
+      "description": "<h3><strong>Decathlon Digital</strong></h3> <p>Decathlon's ambition is to become the best digital sports platform and open ecosystem in the world. We want to enable customers to experience Decathlon through numerous local sport-centric experiences by connecting many third-party actors and services, in a secure and performant way. Decathlon Digital today represents more than 5000 technical profiles",
+      "tags": [
+        "Data"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 38,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python",
+        "intern"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-data-scientist-internship-downstream-forecast-lille-upline-nord-paris-paris-266426",
+      "title": "Data Scientist - Internship - Downstream Forecast (f/m/d)",
+      "company": "Junior Data Scientist - Downstream Demand Forecast - Value Chain ...",
+      "location": "Lille, Upline, Nord; Paris, Paris",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/junior-data-scientist-downstream-demand-forecast-value-chain/data-scientist-internship-downstream-forecast-lille-upline-nord-paris-paris-266426",
+      "posted_at": "2026-12-23T18:55:35.000Z",
+      "description": "<h3><strong>Decathlon Digital</strong></h3> <p>Decathlon's ambition is to become the best digital sports platform and open ecosystem in the world. We want to enable customers to experience Decathlon through numerous local sport-centric experiences by connecting many third-party actors and services, in a secure and performant way. Decathlon Digital today represents more than 5000 technical profiles",
+      "tags": [
+        "Data"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 38,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python",
+        "intern"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-gtm-agent-engineer-london-272780",
+      "title": "GTM Agent Engineer",
+      "company": "Withpace",
+      "location": "London",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/withpace/gtm-agent-engineer-london-272780",
+      "posted_at": "2026-12-23T18:40:20.000Z",
+      "description": "The role Most of our prospects become believers when they see an agent running their process on their documents. You'll be the person who makes that happen. You'll take a prospect's process document, turn it into a working custom demo on the Pace platform, and present it as a clear story about business value. You don't need an engineering background. You do need to be an excellent communicator, cu",
+      "tags": [
+        "Go To Market"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 38,
+      "matched": [
+        "ai",
+        "llm",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139382",
+      "title": "DevOps Engineer (Remote Opportunity)",
+      "company": "Mind Computing",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-devops-engineer-remote-opportunity-mind-computing-1139382",
+      "posted_at": "2026-12-21T22:40:07.000Z",
+      "description": "Mind Computing is seeking a fulltime, 100% remote DevOps Engineer to support a project with the Department of Veterans Affairs (VA). The ideal candidate will design, implement, and manage scalable, secure, and reliable cloud infrastructure within Amazon Web Services (AWS). This role will focus on infrastructure automation, infrastructure-as-code (IaC), CI/CD pipelines, cloud security, and operatio",
+      "tags": [
+        "devops"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 38,
+      "matched": [
+        "ai",
+        "python",
+        "automation",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-lead-frontend-engineer-magenwil-491918",
+      "title": "Lead Frontend Engineer",
+      "company": "Brack.Alltron AG",
+      "location": "Mägenwil, Aargau, Schweiz",
+      "remote": false,
+      "url": "https://www.arbeitnow.ch/jobs/companies/brackalltron-ag/lead-frontend-engineer-magenwil-491918",
+      "posted_at": "2026-12-23T15:31:34.000Z",
+      "description": "Als Lead Frontend Engineer mit Schwerpunkt Frontend gestaltest du die technische Richtung unserer eCommerce-Plattform genau dort, wo Architektur, Developer Experience und Conversion aufeinandertreffen. Du arbeitest team- und domänenübergreifend, setzt Standards für die gesamte Frontend-Landschaft und sorgst dafür, dass unsere unabhängig deploybaren Systeme (Self-Contained Systems / Micro-Frontends",
+      "tags": [],
+      "employment": "Manager, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 37,
+      "matched": [
+        "frontend",
+        "react",
+        "next.js",
+        "typescript",
+        "ai",
+        "mena"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-webentwickler-wordpress-ui-ux-augsburg-260456",
+      "title": "Webentwickler WordPress & UI/UX (m/w/d)",
+      "company": "pd media",
+      "location": "Augsburg, Bayern, Deutschland",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/pd-media/webentwickler-wordpress-ui-ux-augsburg-260456",
+      "posted_at": "2026-12-23T12:31:46.000Z",
+      "description": "Gute Geschichten brauchen die richtige Bühne. Bei der VMM Medienagentur entwickeln wir Content, der ankommt, und zwar für Kundinnen und Kunden aus den unterschiedlichsten Branchen. Mal geht es um Wirtschaft, mal um Gesundheit, mal um Tourismus. Als Teil der Mediengruppe Pressedruck (Augsburger Allgemeine) verbinden wir journalistisches Know-how mit kreativen Ideen und bringen Geschichten dorthin, ",
+      "tags": [
+        "VMM"
+      ],
+      "employment": "Mid, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 37,
+      "matched": [
+        "javascript",
+        "html",
+        "css",
+        "ui",
+        "ux"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-solutions-architect-387329",
+      "title": "Solutions Architect",
+      "company": "Algolia",
+      "location": "Unspecified",
+      "remote": false,
+      "url": "https://www.arbeitnow.fr/jobs/companies/algolia/solutions-architect-387329",
+      "posted_at": "2026-12-23T18:55:26.000Z",
+      "description": "<div class=\"content-intro\"><div><span id=\"m_8220454926977230902gmail-docs-internal-guid-9a9f34f4-7fff-014a-c97c-98ca90610a47\">Algolia is the retrieval intelligence layer that turns intent into trusted, decision-grade outcomes. Powering more than 1.7 trillion queries a year for over 18,000 customers with millisecond latency and 99.999% reliability, we are the recognized leader for Search and Produc",
+      "tags": [
+        "Customer Solutions"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "front-end",
+        "javascript",
+        "html",
+        "css",
+        "ui",
+        "ai"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-ai-cad-cam-iot-engineer-tinkerer-cnc-junior-mid-senior-zurich-481963",
+      "title": "AI  CAD CAM  IoT Engineer / Tinkerer CNC - Junior/Mid/Senior",
+      "company": "Imnoo AG",
+      "location": "Remote · Remote job",
+      "remote": true,
+      "url": "https://www.arbeitnow.ch/jobs/companies/imnoo-ag/remote-ai-cad-cam-iot-engineer-tinkerer-cnc-junior-mid-senior-zurich-481963",
+      "posted_at": "2026-12-23T18:31:30.000Z",
+      "description": "For over 10 years at Imnoo at Imnoo, we are bridging the gap between applied artificial intelligence and heavy industrial machinery. We aren't just riding the recent AI wave, we have been deeply rooted in machine learning and statistical analysis for 10 years, delivering real, measurable value to a stable, loyal client base of manufacturers. Imnoo is a leading SaaS platform built to analyze CNC pa",
+      "tags": [
+        "Software Department",
+        "Remote"
+      ],
+      "employment": "Entry, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python",
+        "junior",
+        "remote"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-consultant-hybrid-cloud-agentic-ai-all-genders-frankfurt-am-main-329602",
+      "title": "Consultant Hybrid Cloud & Agentic AI (all genders)",
+      "company": "Accenture",
+      "location": "Frankfurt am Main",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/accenture/consultant-hybrid-cloud-agentic-ai-all-genders-frankfurt-am-main-329602",
+      "posted_at": "2026-12-23T14:00:51.000Z",
+      "description": "Veränderung ist auch dein neues \"normal\"? Dann werde Innovationstreiber:in bei Accenture und helfe unseren Kunden, den sich ständig ändernden Anforderungen und dem beschleunigten Tempo des digitalen Wandels gerecht zu werden. Denn Unternehmen suchen nach Flexibilität und digitalen Möglichkeiten und du willst zeigen, was in dir steckt. Als Berater:in für Hybrid-Cloud-Lösungen ermöglichst du globale",
+      "tags": [
+        "Consulting",
+        "Engineering"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "ai",
+        "python",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-praktikum-werkstudentin-founders-associate-ai-content-growth-munich-100626",
+      "title": "Praktikum / Werkstudent:in (m/w/d) Founder's Associate (AI, Content & Growth)",
+      "company": "Grannel",
+      "location": "Munich",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/grannel/praktikum-werkstudentin-founders-associate-ai-content-growth-munich-100626",
+      "posted_at": "2026-12-23T14:00:49.000Z",
+      "description": "📍 München (zentral, 2 Min. vom Marienplatz) 🕒 Praktikum (Vollzeit, 3 bis 6 Monate) oder Werkstudent:in (bis 20 Std./Woche) · Start flexibel, gern asap 📅 Mo bis Do Office · Freitag Home Office 👥 Direkt mit dem Founder , kein Zwischenlayer Über Grannel Grannel ist eine Founder led Boutique Performance Marketing Agentur. 2020 als One Man Show gestartet, heute ein kleines Team mit Office mitten in",
+      "tags": [
+        "Business Operations"
+      ],
+      "employment": "Werkstudent, working student, hilfstätigkeit / student",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "ai",
+        "prompt",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-bankkaufmann-frau-als-kreditspezialist-im-homeoffice-berlin-498312",
+      "title": "Bankkaufmann/-frau - als Kreditspezialist im Homeoffice (m/w/d)",
+      "company": "Smava GmbH",
+      "location": "Remote · Berlin",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/smava-gmbh/bankkaufmann-frau-als-kreditspezialist-im-homeoffice-berlin-498312",
+      "posted_at": "2026-12-23T13:31:06.000Z",
+      "description": "Du willst etwas erreichen? Dann mach. smava ist Deutschlands Online-Kreditvergleich — wir machen Kredite transparent, fair und günstig. Du kommst aus der Finanzbranche und willst nicht nur beraten, sondern verkaufen? Bei smava machst du genau das: mit starker Kreditberatung echte Abschlüsse erzielen. Dein Einsatz? Wird nicht gebremst, sondern belohnt. Mit ungedeckelter Provision. Verstärke unser S",
+      "tags": [
+        "Remote",
+        "Private Banking"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "intern",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-vertriebsprofi-kreditberatung-im-homeoffice-berlin-219662",
+      "title": "Vertriebsprofi - Kreditberatung im Homeoffice (w/m/d)",
+      "company": "Smava GmbH",
+      "location": "Remote · Berlin",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/smava-gmbh/vertriebsprofi-kreditberatung-im-homeoffice-berlin-219662",
+      "posted_at": "2026-12-23T13:31:06.000Z",
+      "description": "Du willst etwas erreichen? Dann mach. smava ist Deutschlands Online-Kreditvergleich — wir machen Kredite transparent, fair und günstig. Für unsere Kreditberatung suchen wir Teammitglieder, die Bock haben, mit starker Beratung echte Ergebnisse zu erzielen. Dein Einsatz? Wird nicht gebremst, sondern belohnt. Mit ungedeckelter Provision. Verstärke unser Sales Team ab sofort in Vollzeit als: Vertriebs",
+      "tags": [
+        "Remote",
+        "Private Banking"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "intern",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-remote-trainee-redaktion-journalismus-seo-augsburg-349015",
+      "title": "Trainee Redaktion / Journalismus / SEO (m/w/d)",
+      "company": "pd media",
+      "location": "Remote · Homeoffice",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/pd-media/remote-trainee-redaktion-journalismus-seo-augsburg-349015",
+      "posted_at": "2026-12-23T12:31:46.000Z",
+      "description": "pd digital ist die digitale Heimat der Mediengruppe Pressedruck, eines der größten regionalen Medienunternehmen Deutschlands. Gemeinsam mit unseren starken Medienmarken wie Augsburger Allgemeine, Main-Post und Südkurier gestalten wir den Journalismus von morgen und nutzen die Chancen neuer Technologien für unsere digitalen Geschäftsfelder. Wir verantworten die Weiterentwicklung der digitalen Platt",
+      "tags": [
+        "pd.digital Hub GmbH",
+        "Remote"
+      ],
+      "employment": "Student college, freelance",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 36,
+      "matched": [
+        "remote"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-machine-learning-engineer-southampton-83007",
+      "title": "Machine Learning Engineer",
+      "company": "SKAIY",
+      "location": "Southampton",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/skaiy/machine-learning-engineer-southampton-83007",
+      "posted_at": "2026-12-23T17:00:50.000Z",
+      "description": "Southampton – Hybrid (3 days a week onsite) Are you looking for a career that’s good for you AND the planet? If you’re an ambitious Machine Learning Engineer who wants to put your strong mathematical skills to work solving one of the biggest challenges of our time, we’d love you to join our team. Producing more renewable energy won’t solve the climate crisis on its own. Without being able to predi",
+      "tags": [
+        "Data Scientist"
+      ],
+      "employment": "Permanent employment contract (open-ended contract), entry",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 35,
+      "matched": [
+        "ai",
+        "machine learning"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-consultant-digitalisierung-fur-berufseinsteiger-quereinsteiger-aichach-394284",
+      "title": "Junior Consultant Digitalisierung – für Berufseinsteiger & Quereinsteiger (m/w/d)",
+      "company": "Digitalagentur1 GmbH",
+      "location": "Aichach, Bayern, Deutschland",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/digitalagentur1-gmbh/junior-consultant-digitalisierung-fur-berufseinsteiger-quereinsteiger-aichach-394284",
+      "posted_at": "2026-12-23T15:31:30.000Z",
+      "description": "Du planst gern, behältst den Überblick und ziehst Dinge durch, bis sie fertig sind? Dann suchen wir Dich – auch direkt nach dem Studium, als Studierende/r kurz vor dem Abschluss oder als Quereinsteiger, ganz ohne Berufserfahrung. Wir begleiten Steuerkanzleien in ganz Deutschland bei ihrer Digitalisierung. Als Junior Consultant bist Du die feste Ansprechperson einer Kanzlei: Du weißt, was als Nächs",
+      "tags": [
+        "IT & Digitalisierung"
+      ],
+      "employment": "Entry, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 35,
+      "matched": [
+        "junior"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-projektkoordinator-digitalisierung-fur-berufseinsteiger-quereinsteiger-aichach-357021",
+      "title": "Junior Projektkoordinator Digitalisierung – für Berufseinsteiger & Quereinsteiger (m/w/d)",
+      "company": "Digitalagentur1 GmbH",
+      "location": "Aichach, Bayern, Deutschland",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/digitalagentur1-gmbh/junior-projektkoordinator-digitalisierung-fur-berufseinsteiger-quereinsteiger-aichach-357021",
+      "posted_at": "2026-12-23T15:31:30.000Z",
+      "description": "Du hast studiert, kannst Dinge verständlich erklären und arbeitest gern strukturiert – aber überall wird „mindestens zwei Jahre Berufserfahrung“ verlangt? Bei uns nicht. Als Junior Projektkoordinator Digitalisierung unterstützt Du Steuerkanzleien dabei, ihre Abläufe zu digitalisieren – direkt nach dem Studium, als Studierende/r kurz vor dem Abschluss oder als Quereinsteiger aus einem ganz anderen ",
+      "tags": [
+        "IT & Digitalisierung"
+      ],
+      "employment": "Entry, fulltime permanent",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 35,
+      "matched": [
+        "junior"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-junior-it-support-specialist-1st-level-zurich-352002",
+      "title": "Junior IT Support Specialist – 1st Level",
+      "company": "PROSTAFF Schweiz GmbH",
+      "location": "Zürich",
+      "remote": false,
+      "url": "https://www.arbeitnow.ch/jobs/companies/prostaff-schweiz-gmbh/junior-it-support-specialist-1st-level-zurich-352002",
+      "posted_at": "2026-12-23T10:31:01.000Z",
+      "description": "Für unseren Kunden, eine renommierte Schweizer Privatbank mit Sitz in Zürich, suchen wir einen motivierten Junior IT Support Specialist zur Verstärkung des IT Service Centres. In dieser Funktion bist du die erste Anlaufstelle für interne Mitarbeitende bei technischen Fragen und Störungen und stellst einen zuverlässigen IT-Support sicher. Entgegennahme und Bearbeitung von IT-Anfragen und Störungsme",
+      "tags": [
+        "Helpdesk"
+      ],
+      "employment": "Unbefristeter arbeitsvertrag, berufseinstieg",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 35,
+      "matched": [
+        "junior"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139350",
+      "title": "Full Stack Engineer II - Infrastructure Team (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-full-stack-engineer-ii-infrastructure-team-remote-crowdstrike-1139350",
+      "posted_at": "2026-12-21T02:20:09.000Z",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffi",
+      "tags": [
+        "programming"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 35,
+      "matched": [
+        "javascript",
+        "typescript",
+        "ai",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Himalayas",
+      "source_url": "https://himalayas.app",
+      "id": "himalayas-https://himalayas.app/companies/toasttab/jobs/senior-software-engineer-consumer-toasttab",
+      "title": "Senior Software Engineer, Consumer",
+      "company": "Toast",
+      "location": "United States",
+      "remote": true,
+      "url": "https://himalayas.app/companies/toasttab/jobs/senior-software-engineer-consumer",
+      "posted_at": "2026-12-23T18:47:21.000Z",
+      "description": "Location(s): US (remote), Boston (hybrid), or New York (hybrid) Bready * to make a change? Toast is looking for a Senior Software Engineer to build innovative solutions on the web to expand how guests interact with our consumer-facing digital dining product, Toast Local. You’ll join a team of frontend, backend, and native mobile engineers working together to create the best digital restaurant expe",
+      "tags": [
+        "Senior",
+        "Developer",
+        "Software-Engineer",
+        "Full-Stack-Engineer",
+        "Frontend-Engineer",
+        "Backend-Engineer"
+      ],
+      "employment": "Full Time",
+      "salary": "USD125000–254000",
+      "category": "Developer",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 34,
+      "matched": [
+        "frontend",
+        "front end",
+        "react",
+        "next.js",
+        "typescript",
+        "ai",
+        "remote"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-analytics-engineer-noordwijkerhout-426990",
+      "title": "Analytics Engineer",
+      "company": "Eichholtz",
+      "location": "Noordwijkerhout, Zuid-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/eichholtz/analytics-engineer-noordwijkerhout-426990",
+      "posted_at": "2026-12-23T18:31:35.000Z",
+      "description": "Eichholtz is an international luxury interior brand with a growing ambition in data, automation and artificial intelligence. We are looking for a pragmatic and ambitious Analytics Engineer who wants to help take our data and AI capabilities to the next level. You will join a four-person data and IT team and report directly to the Head of Data Analytics and Business Applications. Your work will sit",
+      "tags": [
+        "ICT"
+      ],
+      "employment": "Mid, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 34,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    }
+  ]
+}

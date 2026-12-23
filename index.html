@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Job Board — live feed</title>
+<meta name="description" content="Live AI job board: pulls jobs from public job APIs, dedupes, ranks them for a profile, and pushes a digest to Telegram." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Cpath d='M9 21l7-11 7 11z' fill='%230b1020'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="mark">▲</span>
+      <div>
+        <h1>AI Job Board</h1>
+        <p class="brand-sub" dir="rtl">جمع الوظائف من مواقع مختلفة · ترتيبها · إرسالها على تيليجرام</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="status-dot" class="dot" title="feed status"></span>
+      <span id="updated" class="updated">loading…</span>
+      <button id="refresh" class="btn ghost" type="button">Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats">
+    <div class="stat"><span class="stat-num" id="s-jobs">—</span><span class="stat-label">jobs in feed</span></div>
+    <div class="stat"><span class="stat-num" id="s-unique">—</span><span class="stat-label">unique after dedupe</span></div>
+    <div class="stat"><span class="stat-num" id="s-sources">—</span><span class="stat-label">live sources</span></div>
+    <div class="stat"><span class="stat-num" id="s-applied">0</span><span class="stat-label">marked applied</span></div>
+    <div class="stat"><span class="stat-num" id="s-took">—</span><span class="stat-label">fetch time</span></div>
+  </section>
+
+  <section class="controls">
+    <input id="q" type="search" placeholder="Search title, company, keyword…" autocomplete="off" />
+    <select id="source"><option value="">All sources</option></select>
+    <select id="method">
+      <option value="">Any apply route</option>
+      <option value="email">Apply by email</option>
+      <option value="form">Application form</option>
+    </select>
+    <select id="sort">
+      <option value="score">Best match</option>
+      <option value="new">Newest</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="onlyApplied" /> applied only</label>
+  </section>
+
+  <section class="sources-row" id="sources-row"></section>
+
+  <section class="layout">
+    <div>
+      <div id="jobs" class="jobs"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      <p id="empty" class="empty" hidden>No jobs match these filters.</p>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h2>Telegram digest</h2>
+        <p class="muted">Every hour the pipeline rebuilds this feed and pushes the top 8 to the channel, with the apply route for each job.</p>
+        <pre id="digest" class="digest">—</pre>
+        <button id="copy" class="btn" type="button">Copy digest text</button>
+        <p class="tiny">Same text the bot sends via <code>/api/refresh</code>.</p>
+      </div>
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><b>Pull</b> 5 public job APIs in parallel</li>
+          <li><b>Normalize</b> title, company, location, link, posted date</li>
+          <li><b>Dedupe</b> same job across sources</li>
+          <li><b>Rank</b> keyword score + seniority fit + location fit</li>
+          <li><b>Route</b> detect apply-by-email vs application form</li>
+          <li><b>Deliver</b> hourly Telegram digest + this page</li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>Sources: Remotive · Arbeitnow · Jobicy · Himalayas · RemoteOK — each job links back to its source listing.</span>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
