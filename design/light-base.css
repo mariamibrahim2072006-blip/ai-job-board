@@ -1,0 +1,50 @@
+/* Shared light reset for the three proposals (screenshots only, nothing deployed). */
+body{background:#fff !important;color:#12161c !important}
+.topbar{background:rgba(255,255,255,.92) !important;border-bottom:1px solid #e6e8ec !important;backdrop-filter:blur(12px)}
+.brand h1{color:#0d1117 !important}
+.brand-sub{color:#7b8493 !important}
+.updated,.who{color:#7b8493 !important}
+.btn.ghost{background:#fff !important;border:1px solid #dfe3e9 !important;color:#1b2027 !important}
+.btn.ghost:hover{background:#f6f7f9 !important}
+.btn:not(.ghost){color:#fff !important}
+.stat,.job,.card{background:#fff !important;border-color:#e6e8ec !important}
+.stat-num{color:#0d1117 !important}
+.stat-label{color:#7b8493 !important}
+.controls input,.controls select,.controls .toggle{background:#fff !important;border:1px solid #e0e4ea !important;color:#1b2027 !important}
+.controls input::placeholder{color:#9aa3b0 !important}
+.chip{background:#f4f6f8 !important;border-color:#e6e8ec !important;color:#5d6673 !important}
+.job h3 a{color:#0d1117 !important}
+.job-meta{color:#6d7683 !important}
+.score span{color:#8a93a0 !important}
+.badge{background:#f5f7f9 !important;border-color:#e6e8ec !important;color:#5d6673 !important}
+.badge.email{background:#fff6e6 !important;border-color:#f3e2c2 !important;color:#8a6420 !important}
+.badge.form{background:#eef3fb !important;border-color:#dbe6f6 !important;color:#33517d !important}
+.badge.senior{background:#fdeeee !important;border-color:#f6d9d9 !important;color:#8f3b3b !important}
+.badge.junior{background:#eafaf3 !important;border-color:#cfeee1 !important;color:#1c6b52 !important}
+.badge.src{background:#f3f0fc !important;border-color:#e4ddf6 !important;color:#4a3d80 !important}
+.badge.status{background:#f4f6f8 !important;border-color:#e6e8ec !important;color:#4b5563 !important}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{background:#eafaf3 !important;border-color:#cfeee1 !important;color:#1c6b52 !important}
+.badge.status.needs_you{background:#fff6e6 !important;border-color:#f3e2c2 !important;color:#8a6420 !important}
+.badge.status.interview{background:#eef3fb !important;border-color:#dbe6f6 !important;color:#33517d !important}
+.badge.status.rejected{background:#fdeeee !important;border-color:#f6d9d9 !important;color:#8f3b3b !important}
+.job-foot{border-top:1px solid #eef0f3 !important}
+.mini{background:#fff !important;border:1px solid #dfe3e9 !important;color:#1b2027 !important}
+.mini:hover{background:#f6f7f9 !important}
+.mini.submit{background:#0d1117 !important;border-color:#0d1117 !important;color:#fff !important}
+.status-select{background:#fff !important;border-color:#dfe3e9 !important;color:#1b2027 !important}
+.card h2{color:#0d1117 !important}
+.muted{color:#6d7683 !important}
+.pill{background:#f4f6f8 !important;border-color:#e6e8ec !important;color:#4b5563 !important}
+.app-row{background:#fff !important;border-color:#eef0f3 !important}
+.app-row .t{color:#12161c !important}
+.app-row .s{background:#f4f6f8 !important;border-color:#e6e8ec !important;color:#5d6673 !important}
+.app-row .s.submitted,.app-row .s.acknowledged,.app-row .s.filled{background:#eafaf3 !important;color:#1c6b52 !important;border-color:#cfeee1 !important}
+.app-row .s.needs_you{background:#fff6e6 !important;color:#8a6420 !important;border-color:#f3e2c2 !important}
+.need{background:#fafbfc !important;border-color:#e6e8ec !important}
+.need .q{color:#12161c !important}
+.need .jobline{color:#6d7683 !important}
+.need input{background:#fff !important;border-color:#dfe3e9 !important;color:#12161c !important}
+.need button{background:#0d1117 !important;border-color:#0d1117 !important;color:#fff !important}
+.digest{background:#f7f8fa !important;border-color:#e6e8ec !important;color:#3d4653 !important}
+.foot{color:#8a93a0 !important}
+code{background:#f4f6f8 !important;border-color:#e6e8ec !important;color:#3d4653 !important}

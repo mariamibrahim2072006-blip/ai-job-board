@@ -1,0 +1,38 @@
+/* C - Bold studio: white, oversized black type, thick rules, one electric accent, sharp corners. */
+@import url('light-base.css');
+:root{--accent:#ff3b1f}
+body{background:#ffffff !important;font-family:"Helvetica Neue",Arial,-apple-system,sans-serif !important;color:#0a0a0a !important}
+.topbar{background:#fff !important;border-bottom:2px solid #0a0a0a !important}
+.mark{background:#0a0a0a !important;color:#fff !important;border-radius:0 !important;border:0 !important;font-weight:800 !important}
+.brand h1{font-size:20px !important;font-weight:800 !important;letter-spacing:-.6px;text-transform:uppercase}
+.brand-sub{font-size:10.5px !important;letter-spacing:1px;text-transform:uppercase;color:#6b6b6b !important}
+.stats{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;grid-template-columns:repeat(5,1fr) !important;gap:0 !important}
+.stat{background:#fff !important;border:0 !important;border-right:2px solid #0a0a0a !important;border-radius:0 !important;padding:16px !important}
+.stat:last-child{border-right:0 !important}
+.stat-num{font-size:34px !important;font-weight:800 !important;letter-spacing:-1.5px;color:#0a0a0a !important}
+.stat-label{font-size:10px !important;letter-spacing:1.4px;text-transform:uppercase;color:#0a0a0a !important;font-weight:700}
+.controls input,.controls select,.controls .toggle{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;font-weight:600;color:#0a0a0a !important}
+.chip{background:#fff !important;border:1.5px solid #0a0a0a !important;border-radius:0 !important;color:#0a0a0a !important;font-weight:700;text-transform:uppercase;font-size:10.5px !important;letter-spacing:.6px}
+.job{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;padding:18px !important}
+.job.applied{background:#fff8f6 !important;border-color:#ff3b1f !important}
+.job h3{font-size:19px !important;font-weight:800 !important;letter-spacing:-.4px}
+.score b{color:#ff3b1f !important;font-size:28px !important;font-weight:800 !important;letter-spacing:-1px}
+.score span{color:#0a0a0a !important;font-weight:700;letter-spacing:1px}
+.badge{background:#fff !important;border:1.5px solid #0a0a0a !important;border-radius:0 !important;color:#0a0a0a !important;font-weight:700;text-transform:uppercase;font-size:10px !important;letter-spacing:.5px}
+.badge.status{background:#0a0a0a !important;color:#fff !important}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{background:#0a0a0a !important;color:#fff !important;border-color:#0a0a0a !important}
+.badge.status.needs_you{background:#ff3b1f !important;border-color:#ff3b1f !important;color:#fff !important}
+.job-foot{border-top:2px solid #0a0a0a !important;padding-top:12px !important}
+.mini{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;font-weight:700;text-transform:uppercase;font-size:11px !important;letter-spacing:.5px}
+.mini.submit{background:#ff3b1f !important;border-color:#ff3b1f !important;color:#fff !important}
+.card{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;padding:16px !important}
+.card h2{font-size:12px !important;text-transform:uppercase;letter-spacing:1.4px;font-weight:800;color:#0a0a0a !important}
+.app-row{background:#fff !important;border:0 !important;border-bottom:1.5px solid #0a0a0a !important;border-radius:0 !important}
+.app-row .s{border-radius:0 !important;border:1.5px solid #0a0a0a !important;background:#fff !important;color:#0a0a0a !important;font-weight:700;text-transform:uppercase}
+.need{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important}
+.need input{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important}
+.need button{background:#ff3b1f !important;border-color:#ff3b1f !important;color:#fff !important;border-radius:0 !important;font-weight:700;text-transform:uppercase}
+.digest{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;color:#0a0a0a !important}
+.btn.ghost{background:#fff !important;border:2px solid #0a0a0a !important;border-radius:0 !important;font-weight:700}
+.btn:not(.ghost){background:#ff3b1f !important;border-radius:0 !important;color:#fff !important;font-weight:800}
+.pill{background:#fff !important;border:1.5px solid #0a0a0a !important;border-radius:0 !important;color:#0a0a0a !important;font-weight:800}

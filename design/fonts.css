@@ -1,0 +1,13 @@
+/* Self-hosted type for the design proposals.
+   Both families come from Fontshare (Indian Type Foundry) under its free licence for
+   personal and commercial use. Files live in this repo under design/fonts/ and are served
+   from it - no paid font is hotlinked and no licensed family (PP Neue Montreal, Macan)
+   is shipped. Weights are matched to what the real products use: 400 body, 500 UI labels,
+   600 headings. */
+@font-face{font-family:'General Sans';src:url('./fonts/GeneralSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('./fonts/GeneralSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('./fonts/GeneralSans-Semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('./fonts/GeneralSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('./fonts/Satoshi-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('./fonts/Satoshi-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('./fonts/Satoshi-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}

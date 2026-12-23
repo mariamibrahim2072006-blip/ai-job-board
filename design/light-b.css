@@ -1,0 +1,31 @@
+/* B - Airy product: white cards on a very pale blue-grey page, soft shadows, mint accent. */
+@import url('light-base.css');
+:root{--accent:#0f9d76}
+body{background:#f4f7fa !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif !important}
+.topbar{background:rgba(255,255,255,.85) !important;border-bottom:0 !important;box-shadow:0 1px 0 rgba(16,24,40,.06)}
+.mark{background:linear-gradient(140deg,#10b981,#059669) !important;color:#fff !important;border:0 !important;border-radius:12px !important}
+.brand h1{font-size:18px !important;letter-spacing:-.2px}
+.stat{background:#fff !important;border:1px solid #e7ecf2 !important;border-radius:16px !important;box-shadow:0 1px 2px rgba(16,24,40,.04) !important;padding:18px !important}
+.stats{gap:12px !important;border:0 !important;background:transparent !important;border-radius:0 !important}
+.stat-num{font-size:27px !important;font-weight:650;letter-spacing:-.5px;color:#0f172a !important}
+.stat-label{font-size:11.5px !important;color:#7c8798 !important;letter-spacing:.2px}
+.controls input,.controls select,.controls .toggle{background:#fff !important;border:1px solid #e3e9f0 !important;border-radius:12px !important;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.chip{background:#fff !important;border:1px solid #e7ecf2 !important;border-radius:999px !important;color:#64748b !important}
+.job{background:#fff !important;border:1px solid #e7ecf2 !important;border-radius:18px !important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -18px rgba(16,24,40,.25) !important;padding:20px 22px !important}
+.job.applied{background:#f6fdfa !important;border-color:#cdeee1 !important}
+.job h3{font-size:17px !important;font-weight:650}
+.score b{color:#0f9d76 !important;font-size:24px !important;font-weight:650}
+.badge{border-radius:999px !important;background:#f6f8fb !important;border:1px solid #e7ecf2 !important;color:#64748b !important}
+.badge.status{border-radius:999px !important}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{background:#e9f9f2 !important;border-color:#c9efdf !important;color:#0b7a5c !important}
+.mini{border-radius:11px !important;background:#fff !important;border:1px solid #e3e9f0 !important}
+.mini.submit{background:#0f9d76 !important;border-color:#0f9d76 !important;color:#fff !important}
+.card{background:#fff !important;border:1px solid #e7ecf2 !important;border-radius:18px !important;box-shadow:0 1px 2px rgba(16,24,40,.04) !important;padding:20px !important}
+.card h2{font-size:13px !important;letter-spacing:.1px;color:#0f172a !important;font-weight:650}
+.app-row{background:#f9fbfd !important;border:1px solid #eef2f7 !important;border-radius:12px !important}
+.need{background:#f9fbfd !important;border:1px solid #e7ecf2 !important;border-radius:14px !important}
+.need input{border-radius:10px !important;background:#fff !important;border:1px solid #e3e9f0 !important}
+.need button{background:#0f9d76 !important;border-color:#0f9d76 !important;color:#fff !important;border-radius:10px !important}
+.digest{background:#f7fafc !important;border:1px solid #e7ecf2 !important;border-radius:14px !important;color:#475569 !important}
+.btn.ghost{border-radius:12px !important;background:#fff !important;border:1px solid #e3e9f0 !important}
+.btn:not(.ghost){border-radius:12px !important;background:#0f9d76 !important;color:#fff !important}

@@ -97,3 +97,31 @@ npx serve .                            # static preview
 | `INBOX_MODE`, `IMAP_URL` | `/api/inbox` | `imap` switches the watcher to a real mailbox once credentials exist |
 
 Secrets live only in the deployment environment. No `.env` is committed.
+
+## Interface design
+
+The interface is light and open: white surfaces, one rounded stat band, bordered cards with
+generous padding, pill chips, and a single accent colour. The structure follows option 3 of the
+design round (a card-based, roomy layout with one stat band, pill chips and sentence-case card
+headings); the colour comes from option 1, which is Upwork's published palette:
+
+| Token | Value | Where |
+|---|---|---|
+| `--accent` | `#108A00` | primary buttons, healthy-source dot |
+| `--accent-deep` | `#13544E` | stat numerals, "queued" status pill, trace labels |
+| `--text` | `#181818` | body and headings |
+| `--muted` | `#5E6D66` | meta lines, labels |
+| `--link` | `#086ADD` | job title hover, apply-by-email badge |
+| `--tint` / `--tint-line` | `#F4FAF2` / `#CFE3CA` | stat band, applied jobs |
+
+No dark surfaces, no gradients, no card shadows.
+
+**Type.** Upwork's real faces (PP Neue Montreal plus a custom serif) and Fiverr's Macan are
+licensed or custom, so neither is shipped. The site self-hosts **General Sans** from Fontshare
+(free for personal and commercial use) in `fonts/`, declared in `fonts.css`: 400 body, 500 labels
+and buttons, 600 headings. Satoshi is also vendored in `fonts/` and can be swapped by changing
+`--ui` in `styles.css`. Nothing is hotlinked from a third-party CDN.
+
+The explored directions are kept in `design/` as stylesheets (`opt-a.css` Upwork palette with a
+filter rail, `opt-b.css` Toptal palette, `opt-c.css` Fiverr palette, `opt-d.css` a mix) for
+reference. They are not linked from any page.

@@ -1,0 +1,67 @@
+/* OPTION A - "Upwork list": Upwork palette, left filter rail, hairline rows, almost no colour.
+   Palette: #108A00 primary, #181818 text, #13544E deep, #086ADD link, #fff surfaces. */
+body{background:#fff !important;color:#181818 !important;font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,'Noto Sans Arabic',sans-serif !important}
+.topbar{background:#fff !important;border-bottom:1px solid #e4e6e8 !important}
+.mark{background:#108A00 !important;color:#fff !important;border:0 !important;border-radius:8px !important}
+.brand h1{font-size:18px !important;font-weight:600;color:#181818 !important}
+.brand-sub{color:#5e6d66 !important;font-size:12px !important}
+.updated,.who{color:#5e6d66 !important;font-size:12.5px !important}
+.dot.ok{background:#108A00 !important}
+.btn.ghost{background:#fff !important;border:1px solid #c9cdd1 !important;color:#181818 !important;border-radius:8px !important}
+.btn:not(.ghost){background:#108A00 !important;color:#fff !important;border-radius:8px !important}
+.stats{background:#fff !important;border:0 !important;border-bottom:1px solid #e4e6e8 !important;border-radius:0 !important;grid-template-columns:repeat(5,auto) !important;justify-content:start;gap:34px !important;padding:16px 0 18px !important;margin:0 0 4px !important}
+.stat{background:transparent !important;border:0 !important;padding:0 !important}
+.stat-num{font-size:20px !important;font-weight:600;color:#181818 !important}
+.stat-label{font-size:12px !important;color:#5e6d66 !important}
+.layout{grid-template-columns:250px minmax(0,1fr) 300px !important;gap:28px !important;align-items:start}
+.rail{grid-column:1;grid-row:1;position:sticky;top:74px;display:grid;gap:14px;align-content:start}
+.rail h3{font-size:13px !important;font-weight:600;color:#181818;margin:0 0 2px}
+.rail .controls{display:grid !important;gap:10px !important;margin:0 !important}
+.rail input,.rail select{width:100%;background:#fff !important;border:1px solid #c9cdd1 !important;border-radius:6px !important;padding:8px 10px !important;font-size:13px !important;color:#181818 !important}
+.rail .toggle{font-size:13px !important;color:#181818 !important;display:flex !important;align-items:center;gap:8px;white-space:nowrap}
+.rail .toggle input{flex:0 0 auto;width:15px;height:15px;accent-color:#108A00}
+.jobs{grid-column:2}
+.side{grid-column:3}
+.controls input::placeholder{color:#8a9199 !important}
+.chip{background:transparent !important;border:0 !important;color:#5e6d66 !important;font-size:12px !important;padding:2px 0 !important}
+.chip.ok{color:#13544E !important}
+.job{background:#fff !important;border:0 !important;border-bottom:1px solid #e4e6e8 !important;border-radius:0 !important;padding:20px 0 !important}
+.job.applied{background:#f4faf2 !important;border-bottom:1px solid #cfe3ca !important;padding-left:14px !important;padding-right:14px !important}
+.job h3{font-size:18px !important;font-weight:600;line-height:1.3}
+.job h3 a{color:#181818 !important}
+.job h3 a:hover{color:#086ADD !important}
+.job-meta{color:#5e6d66 !important;font-size:13px !important;margin-top:5px !important}
+.score b{color:#181818 !important;font-size:20px !important;font-weight:600}
+.score span{color:#8a9199 !important;font-size:10px !important;letter-spacing:.8px}
+.badges{margin-top:9px !important;gap:6px !important}
+.badge{background:#f2f4f5 !important;border:0 !important;border-radius:3px !important;color:#3f4a45 !important;font-size:12px !important;padding:3px 8px !important}
+.badge.email{background:#eef6ff !important;color:#086ADD !important}
+.badge.form{background:#f2f4f5 !important;color:#3f4a45 !important}
+.badge.junior{background:#eaf5e7 !important;color:#0c6a00 !important}
+.badge.senior{background:#f7ecec !important;color:#8a3b3b !important}
+.badge.src{background:#f2f4f5 !important;color:#5e6d66 !important}
+.badge.status{background:#13544E !important;color:#fff !important;border-radius:999px !important}
+.badge.status.needs_you{background:#8a5a00 !important;color:#fff !important}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{background:#108A00 !important;color:#fff !important}
+.badge.status.rejected{background:#8a3b3b !important;color:#fff !important}
+.job-foot .apply b,.job-foot .apply{color:#181818 !important}
+.job-foot{border-top:0 !important;margin-top:12px !important;padding-top:0 !important;align-items:flex-start !important;flex-wrap:wrap !important;gap:10px !important}
+.apply{display:flex !important;flex-wrap:wrap !important;gap:6px !important;align-items:center;min-width:0}
+.row-actions{flex-wrap:wrap !important;gap:8px !important}
+.mini{white-space:nowrap !important}
+.mini{background:#fff !important;border:1px solid #c9cdd1 !important;border-radius:6px !important;color:#181818 !important;font-weight:500}
+.mini.submit{background:#108A00 !important;border-color:#108A00 !important;color:#fff !important}
+.status-select{background:#fff !important;border:1px solid #c9cdd1 !important;color:#181818 !important;border-radius:6px !important}
+.card{background:#fff !important;border:1px solid #e4e6e8 !important;border-radius:8px !important;padding:16px !important}
+.card h2{font-size:13px !important;color:#181818 !important;letter-spacing:0 !important;text-transform:none}
+.muted{color:#5e6d66 !important;font-size:12.5px !important}
+.pill{background:#f2f4f5 !important;border:0 !important;color:#3f4a45 !important}
+.app-row{background:#fff !important;border:0 !important;border-bottom:1px solid #eceef0 !important;border-radius:0 !important;padding:8px 0 !important}
+.app-row .s{background:transparent !important;border:0 !important;color:#5e6d66 !important;font-size:11px !important}
+.app-row .s.submitted,.app-row .s.acknowledged,.app-row .s.filled{color:#108A00 !important}
+.need{background:#fafbfb !important;border:1px solid #e4e6e8 !important;border-radius:6px !important}
+.need input{background:#fff !important;border:1px solid #c9cdd1 !important;border-radius:6px !important;color:#181818 !important}
+.need button{background:#108A00 !important;border-color:#108A00 !important;color:#fff !important;border-radius:6px !important}
+.digest{background:#f7f8f8 !important;border:1px solid #e4e6e8 !important;border-radius:6px !important;color:#3f4a45 !important}
+.foot{color:#8a9199 !important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr !important}.rail{position:static;grid-column:1;grid-row:auto}.jobs,.side{grid-column:1}}

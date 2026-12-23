@@ -1,0 +1,35 @@
+/* A - Editorial paper: no cards, thin rules, big serif-ish headings, one ink accent. */
+@import url('light-base.css');
+:root{--accent:#1a4fd6;--line:#e8e9ec;--text:#101318;--muted:#6f7783}
+body{background:#fbfaf7 !important;font-family:Georgia,"Times New Roman",serif !important;color:#101318 !important}
+.topbar{background:rgba(251,250,247,.94) !important;border-bottom:1px solid #e4e3df !important}
+.mark{background:#101318 !important;color:#fbfaf7 !important;border:0 !important;border-radius:2px !important;font-family:-apple-system,sans-serif !important}
+.brand h1{font-size:22px !important;font-weight:400 !important;letter-spacing:-.3px !important;font-family:Georgia,serif !important}
+.brand-sub{font-family:-apple-system,sans-serif !important;font-size:11px !important;letter-spacing:.3px}
+.stats{background:transparent !important;border:0 !important;border-top:1px solid #101318 !important;border-bottom:1px solid #101318 !important;border-radius:0 !important;grid-template-columns:repeat(5,1fr) !important;gap:0 !important}
+.stat{border:0 !important;border-right:1px solid #e4e3df !important;background:transparent !important;padding:16px 18px !important}
+.stat:last-child{border-right:0 !important}
+.stat-num{font-family:Georgia,serif !important;font-size:30px !important;font-weight:400 !important;color:#101318 !important}
+.stat-label{font-family:-apple-system,sans-serif !important;font-size:10.5px !important;text-transform:uppercase;letter-spacing:1.2px;color:#8b8577 !important}
+.controls input,.controls select,.controls .toggle{background:transparent !important;border:0 !important;border-bottom:1px solid #d8d6d0 !important;border-radius:0 !important;font-family:-apple-system,sans-serif !important;color:#101318 !important}
+.chip{background:transparent !important;border:0 !important;color:#8b8577 !important;font-family:-apple-system,sans-serif !important}
+.job{background:transparent !important;border:0 !important;border-bottom:1px solid #e4e3df !important;border-radius:0 !important;padding:22px 0 !important}
+.job.applied{background:transparent !important;border-bottom:1px solid #101318 !important}
+.job h3{font-family:Georgia,serif !important;font-size:21px !important;font-weight:400 !important}
+.score b{font-family:Georgia,serif !important;font-size:26px !important;color:#1a4fd6 !important;font-weight:400 !important}
+.score span{font-family:-apple-system,sans-serif !important;letter-spacing:1.2px}
+.badge{background:transparent !important;border:1px solid #ddd9d0 !important;border-radius:2px !important;color:#6f6656 !important;font-family:-apple-system,sans-serif !important}
+.badge.status{background:#101318 !important;border-color:#101318 !important;color:#fbfaf7 !important;border-radius:2px !important}
+.badge.status.needs_you{background:#8a6420 !important;border-color:#8a6420 !important;color:#fff !important}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{background:#1c6b52 !important;border-color:#1c6b52 !important;color:#fff !important}
+.job-foot{border-top:0 !important;padding-top:0 !important}
+.mini{background:transparent !important;border:1px solid #d8d6d0 !important;border-radius:2px !important;font-family:-apple-system,sans-serif !important;color:#101318 !important}
+.mini.submit{background:#101318 !important;border-color:#101318 !important;color:#fff !important}
+.card{background:transparent !important;border:0 !important;border-top:1px solid #101318 !important;border-radius:0 !important;padding:18px 0 0 !important}
+.card h2{font-family:-apple-system,sans-serif !important;font-size:11px !important;letter-spacing:1.6px;text-transform:uppercase;color:#101318 !important}
+.app-row{background:transparent !important;border:0 !important;border-bottom:1px solid #ecebe6 !important;border-radius:0 !important}
+.digest{background:#f3f1ec !important;border:1px solid #e4e3df !important;border-radius:2px !important;color:#3d3a33 !important}
+.btn.ghost{border-radius:2px !important;background:transparent !important;border:1px solid #d8d6d0 !important}
+.btn:not(.ghost){border-radius:2px !important;background:#1a4fd6 !important;color:#fff !important}
+.need{background:#f7f5f0 !important;border:1px solid #e4e3df !important;border-radius:2px !important}
+.need input{background:#fff !important;border:1px solid #d8d6d0 !important;border-radius:2px !important}
