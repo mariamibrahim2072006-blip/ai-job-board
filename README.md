@@ -4,7 +4,7 @@ Pulls real jobs from five public job APIs, normalizes and dedupes them, ranks th
 candidate profile, detects how each job is applied to (email vs. company application form),
 serves a live web feed, and pushes an hourly digest to a Telegram channel.
 
-Live page: **https://ai-job-board-lake.vercel.app** (see deployment output for the exact URL)
+Live page: **https://ai-job-board-one.vercel.app**
 Feed API: `/api/jobs` · Refresh + Telegram push: `/api/refresh`
 
 ## Pipeline
