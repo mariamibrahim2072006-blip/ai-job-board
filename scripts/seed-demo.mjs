@@ -2,14 +2,16 @@ import { neon } from '@neondatabase/serverless';
 import { readFileSync } from 'node:fs';
 import os from 'node:os';
 
+// Re-seeds the public demo account with placeholder data only.
+// Safe to re-run: it replaces the profile answers and puts the five example applications back
+// into a fixed set of states so the dashboard always shows the whole status machine.
 const url = readFileSync(os.homedir() + '/.neon_jobs', 'utf8').trim();
 const sql = neon(url);
 
 const DEMO_EMAIL = 'demo@ai-job-board.local';
 const users = await sql`SELECT id, email FROM users WHERE email = ${DEMO_EMAIL}`;
-if (!users.length) { console.log('demo user missing'); process.exit(1); }
+if (!users.length) { console.log('demo user missing - sign up through the UI first'); process.exit(1); }
 const userKey = 'u' + users[0].id;
-console.log('demo user', userKey);
 
 const fields = {
   full_name: 'Demo Candidate',
@@ -21,6 +23,8 @@ const fields = {
   education: 'BSc Computer Science, Example University, 2023.',
   skills: 'JavaScript, TypeScript, React, Next.js, CSS, accessibility, testing.',
   projects: 'Job board aggregator (Node, Postgres): 500 jobs deduped and ranked.',
+  notice_period: 'One month notice; could start within four weeks.',
+  salary_expectation: 'Open to discussion, targeting 250,000-320,000 EGP a year.',
 };
 for (const [k, v] of Object.entries(fields)) {
   await sql`INSERT INTO answers (user_key, field_key, value, provenance, source_ref)
@@ -28,39 +32,47 @@ for (const [k, v] of Object.entries(fields)) {
             ON CONFLICT (user_key, field_key)
             DO UPDATE SET value = EXCLUDED.value, provenance = EXCLUDED.provenance, source_ref = EXCLUDED.source_ref, updated_at = now()`;
 }
-console.log('profile answers replaced:', Object.keys(fields).length);
+console.log('profile answers:', Object.keys(fields).length);
 
-// one needs_you application so the queue is visible in the demo
-const picked = await sql`
-  SELECT j.id, j.title, j.company FROM jobs j
-  WHERE NOT EXISTS (SELECT 1 FROM applications a WHERE a.job_id = j.id AND a.user_key = ${userKey})
-    AND j.apply_method = 'form'
-  ORDER BY j.score DESC LIMIT 1`;
-if (!picked.length) { console.log('no free job to seed'); process.exit(0); }
-const job = picked[0];
-const existing = await sql`SELECT id FROM applications WHERE job_id = ${job.id} AND user_key = ${userKey}`;
-let appId;
-if (existing.length) {
-  appId = existing[0].id;
-} else {
-  const rows = await sql`INSERT INTO applications (job_id, user_key, status, channel, last_evidence)
-    VALUES (${job.id}, ${userKey}, 'needs_you', 'form', 'demo seed: two fields only the candidate can answer')
-    RETURNING id`;
-  appId = rows[0].id;
-}
-await sql`INSERT INTO application_events (application_id, from_status, to_status, note, evidence)
-  VALUES (${appId}, 'queued', 'needs_you', 'submit requested, two answers missing', 'demo_seed')`;
-const qs = [
-  ['notice_period', 'What is your notice period, and when could you start?'],
-  ['salary_expectation', 'What annual salary range are you looking for?'],
+// five example applications, one per interesting state
+const plan = [
+  ['remotive-2091165', 'submitted', 'application form sent'],
+  ['arbeitnow-junior-medior-ai-consultant-naarden-125682', 'interview', 'employer invited to interview'],
+  ['arbeitnow-junior-medior-ai-engineer-naarden-219280', 'rejected', 'employer declined'],
+  ['demo-test-ats', 'acknowledged', 'test tenant confirmed receipt'],
+  ['arbeitnow-junior-ai-consultant-naarden-151560', 'needs_you', 'two answers only the candidate can give'],
 ];
-for (const [key, question] of qs) {
-  const dup = await sql`SELECT id FROM needs_you WHERE application_id = ${appId} AND field_key = ${key} AND resolved_at IS NULL`;
-  if (!dup.length) await sql`INSERT INTO needs_you (application_id, field_key, question) VALUES (${appId}, ${key}, ${question})`;
+for (const [jobId, status, note] of plan) {
+  const job = await sql`SELECT id, title FROM jobs WHERE id = ${jobId}`;
+  if (!job.length) { console.log('job missing, skipped:', jobId); continue; }
+  const existing = await sql`SELECT id, status FROM applications WHERE job_id = ${jobId} AND user_key = ${userKey}`;
+  let appId;
+  if (existing.length) {
+    appId = existing[0].id;
+    if (existing[0].status !== status) {
+      await sql`UPDATE applications SET status = ${status}, last_evidence = ${'demo seed: ' + note}, updated_at = now() WHERE id = ${appId}`;
+      await sql`INSERT INTO application_events (application_id, from_status, to_status, note, evidence)
+                VALUES (${appId}, ${existing[0].status}, ${status}, ${note}, 'demo_seed')`;
+    }
+  } else {
+    const rows = await sql`INSERT INTO applications (job_id, user_key, status, channel, last_evidence)
+      VALUES (${jobId}, ${userKey}, ${status}, 'form', ${'demo seed: ' + note}) RETURNING id`;
+    appId = rows[0].id;
+    await sql`INSERT INTO application_events (application_id, from_status, to_status, note, evidence)
+              VALUES (${appId}, 'queued', ${status}, ${note}, 'demo_seed')`;
+  }
+  if (status === 'needs_you') {
+    const open = await sql`SELECT id FROM needs_you WHERE application_id = ${appId} AND resolved_at IS NULL`;
+    if (!open.length) {
+      await sql`INSERT INTO needs_you (application_id, field_key, question) VALUES
+        (${appId}, 'notice_period', 'What is your notice period, and when could you start?'),
+        (${appId}, 'salary_expectation', 'What annual salary range are you looking for?')`;
+    }
+  } else {
+    await sql`UPDATE needs_you SET resolved_at = now() WHERE application_id = ${appId} AND resolved_at IS NULL`;
+  }
 }
-console.log('needs_you app:', job.id, job.title, 'questions:', qs.length);
-
-const state = await sql`SELECT a.status, count(*)::int AS n FROM applications a WHERE a.user_key = ${userKey} GROUP BY a.status ORDER BY a.status`;
-console.log('applications by status:', JSON.stringify(state));
+const counts = await sql`SELECT status, count(*)::int AS n FROM applications WHERE user_key = ${userKey} GROUP BY status ORDER BY status`;
+console.log('demo applications:', JSON.stringify(counts));
 const open = await sql`SELECT count(*)::int AS n FROM needs_you WHERE resolved_at IS NULL`;
 console.log('open questions:', open[0].n);
