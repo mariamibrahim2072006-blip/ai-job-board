@@ -1,6 +1,9 @@
 const state = { feed: null, jobs: [], apps: new Map(), needs: [], q: '', source: '', method: '', sort: 'score', onlyApplied: false, statusFilter: '', transitions: {} };
 const KEY_STORE = 'jobboard.user_key';
 const userKey = (() => {
+  // ?user=name lets a demo open a populated workspace; otherwise a per-browser key.
+  const fromUrl = new URLSearchParams(location.search).get('user');
+  if (fromUrl) { localStorage.setItem(KEY_STORE, fromUrl); return fromUrl; }
   let k = localStorage.getItem(KEY_STORE);
   if (!k) { k = 'user-' + Math.random().toString(36).slice(2, 10); localStorage.setItem(KEY_STORE, k); }
   return k;
