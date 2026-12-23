@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     if (given !== secret) { res.status(401).json({ error: 'unauthorized' }); return; }
   }
   try {
-    const feed = await collect({ limit: 60 });
+    const feed = await collect({ limit: 80 });
     const cfg = telegramConfig();
     const result = { generated_at: feed.generated_at, jobs: feed.jobs.length, sources: feed.sources, telegram: { configured: cfg.ready } };
     if (cfg.ready) {

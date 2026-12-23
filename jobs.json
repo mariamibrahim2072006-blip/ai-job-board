@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T20:09:01.863Z",
-  "took_ms": 1126,
+  "generated_at": "2026-12-23T20:10:29.797Z",
+  "took_ms": 879,
   "total_pulled": 532,
   "total_unique": 522,
   "sources": [
@@ -1811,6 +1811,563 @@
         "machine learning",
         "python",
         "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-network-engineer-ai-cluster-commissioning-sydney-australia-461954",
+      "title": "Network Engineer, AI Cluster Commissioning",
+      "company": "Firmus",
+      "location": "Sydney, Australia",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/firmus/network-engineer-ai-cluster-commissioning-sydney-australia-461954",
+      "posted_at": "2026-12-23T18:55:31.000Z",
+      "description": "<h1 id=\"infrastructure-automation-engineer-ai-cluster-commissioning\" data-line=\"1\">Infrastructure Automation Engineer, AI Cluster Commissioning</h1> <h3 class=\"p1\"><strong>Firmus Technologies</strong></h3> <p class=\"p1\">Firmus Technologies is a global leader pioneering the development and operation of efficient AI infrastructure across Asia Pacific.</p> <p class=\"p1\">Founded in Australia in 2019, ",
+      "tags": [
+        "AI Cluster & Physical Network"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 33,
+      "matched": [
+        "ai",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Himalayas",
+      "source_url": "https://himalayas.app",
+      "id": "himalayas-https://himalayas.app/companies/us-healthconnect/jobs/social-media-intern-us-healthconnect",
+      "title": "Social Media Intern",
+      "company": "US HealthConnect",
+      "location": "United States",
+      "remote": true,
+      "url": "https://himalayas.app/companies/us-healthconnect/jobs/social-media-intern",
+      "posted_at": "2026-12-23T18:53:47.000Z",
+      "description": "Looking for an internship that challenges you, fosters professional growth, and provides valuable hands-on experience—all while keeping things fun? At US HealthConnect (USH), we don’t just talk about our core values, we live them. With one of the industry’s highest employee retention rates, and a rapidly growing portfolio of healthcare clients and services, USH is a place where careers take root a",
+      "tags": [
+        "Entry-level",
+        "Marketing",
+        "Social-Media",
+        "Social-Media-Assistant",
+        "Digital-Content",
+        "Social-Media-Coordinator"
+      ],
+      "employment": "Intern",
+      "salary": "",
+      "category": "Marketing",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 33,
+      "matched": [
+        "intern",
+        "remote"
+      ],
+      "seniority": "junior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-student-ai-developer-software-developer-studying-in-nl-amsterdam-36133",
+      "title": "Student AI Developer / Software Developer (studying in NL)",
+      "company": "Bit",
+      "location": "Amsterdam, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/bit/student-ai-developer-software-developer-studying-in-nl-amsterdam-36133",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "English version below Ben jij een extreem getalenteerde student? Studeer je AI, Data Science, of iets in die richting? Ben je gek op nieuwe technologieën en vind je het geweldig om na te denken over hoe de toekomst van grote bedrijven eruit zal zien? Ben jij energiek, proactief, sociaal en op zoek naar een belangrijke (bij)baan bij een snelgroeiend techbedrijf? Heb jij ervaring in een rol waarin j",
+      "tags": [
+        "Studio"
+      ],
+      "employment": "Entry, parttime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 33,
+      "matched": [
+        "ai",
+        "machine learning"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-medior-senior-front-end-developer-naarden-11389",
+      "title": "Medior/Senior Front-end Developer",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/medior-senior-front-end-developer-naarden-11389",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Development vanuit een breder perspectief Hoe gaaf is het om oplossingen te bouwen die direct effect hebben op het financiële leven van mensen? Denk aan toepassingen voor pensioenen, hypotheken, leningen en oplossingen voor de overheid. Bij Yellowtail Conclusion sta jij aan de basis van deze digitale oplossingen. Wat kan je verwachten Wij ontwikkelen software voor grote financiële instellingen zoa",
+      "tags": [
+        "Yellowtail"
+      ],
+      "employment": "Mid, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 33,
+      "matched": [
+        "front-end",
+        "react",
+        "javascript",
+        "typescript",
+        "junior"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "RemoteOK",
+      "source_url": "https://remoteok.com",
+      "id": "remoteok-1139344",
+      "title": "Sr. Machine Learning Scientist (R14403)",
+      "company": "Oportun",
+      "location": "Asia",
+      "remote": true,
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-machine-learning-scientist-r14403-oportun-1139344",
+      "posted_at": "2026-12-21T00:20:07.000Z",
+      "description": "Who We Are Oportun (Nasdaq: OPRT) is a mission-driven financial services company that puts its members' financial goals within reach. With intelligent borrowing, savings, and budgeting capabilities, Oportun empowers members with the confidence to build a better financial future. Since inception, Oportun has provided more than $22.7 billion in responsible and affordable credit, saved its members mo",
+      "tags": [
+        "programming"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 33,
+      "matched": [
+        "ai",
+        "machine learning"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-product-manager-procure-to-pay-136131",
+      "title": "Product Manager, Procure-to-Pay",
+      "company": "Zone & Co",
+      "location": "Unspecified",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/zone-co/product-manager-procure-to-pay-136131",
+      "posted_at": "2026-12-23T18:55:34.000Z",
+      "description": "<div class=\"content-intro\"><p>Zone &amp; Company Software Consulting LLC (“Zone”) is the ERP-native AI platform for financial operations, purpose-built for organizations running on Oracle NetSuite. We are redefining how finance teams operate by delivering an AI-powered system that automates, connects, and scales financial workflows directly within the ERP.</p> <p>As the AI operating system for fin",
+      "tags": [
+        "Product"
+      ],
+      "employment": "",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 32,
+      "matched": [
+        "react",
+        "ux",
+        "ai",
+        "automation",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170892",
+      "title": "Agent Manager",
+      "company": "ShopMy",
+      "location": "USA",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170892-agent-manager",
+      "posted_at": "2026-12-23T16:26:51.000Z",
+      "description": "Join ShopMy - Powering the Future of Digital Marketing ShopMy is transforming e-commerce by building the infrastructure for human-led curation at scale. We help brands run performance-driven creator programs while enabling top creators to monetize their influence and partner directly with the brands they love—driving discovery through trusted tastemakers and authentic recommendations. ShopMy recen",
+      "tags": [
+        "Product & Operations",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Product & Operations",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 32,
+      "matched": [
+        "ai",
+        "prompt",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-medior-senior-front-end-developer-net-core-naarden-79735",
+      "title": "Medior/Senior Front-End Developer (.net core)",
+      "company": "Yellowtail Conclusion",
+      "location": "Naarden, Noord-Holland, Nederland",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/yellowtail-conclusion/medior-senior-front-end-developer-net-core-naarden-79735",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Introduction At Yellowtail Conclusion, we develop software that strengthens digital security in one of the most digitized countries in the world: the Netherlands. One of our flagship products, Key Control Dashboard (KCD) , enables organizations to manage risks effectively through smart, user-friendly technology. To keep innovating, we’re looking for a Medior Front-End Developer who enjoys working ",
+      "tags": [
+        "Key Control Dashboard"
+      ],
+      "employment": "Mid, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 31,
+      "matched": [
+        "front-end",
+        "front end",
+        "ui",
+        "ux",
+        "junior",
+        "remote"
+      ],
+      "seniority": "senior"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-customer-service-specialist-fur-premium-hundezubehor-berlin-297216",
+      "title": "Customer Service Specialist (m/w/d) für Premium Hundezubehör",
+      "company": "William Walker GmbH",
+      "location": "Remote · Berlin",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/william-walker-gmbh/customer-service-specialist-fur-premium-hundezubehor-berlin-297216",
+      "posted_at": "2026-12-23T14:30:54.000Z",
+      "description": "Moin, wir sind William Walker. Hast du Lust, die Stimme einer der spannendsten Premium-Marken für Hundezubehör zu sein – und unseren Kund:innen jeden Tag weiterzuhelfen? „Creating products dogs need and humans love“ – das ist unser Anspruch an alles, was wir machen. Unsere Halsbänder, Leinen, Geschirre und Betten verbinden Stil, Funktion und Qualität, und über 70.000 Hund-Mensch-Teams in rund 50 L",
+      "tags": [
+        "Remote",
+        "Customer Service"
+      ],
+      "employment": "Befristeter arbeitsvertrag, berufserfahren",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 31,
+      "matched": [
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-devsecops-engineer-berlin-390897",
+      "title": "DevSecOps Engineer",
+      "company": "Würth Cloud Services GmbH",
+      "location": "Berlin",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/wurth-cloud-services-gmbh/devsecops-engineer-berlin-390897",
+      "posted_at": "2026-12-23T14:00:51.000Z",
+      "description": "What we are looking for You should have solid experience in DevSecOps, security engineering or cloud engineering, a strong understanding of secure software delivery and the ability to implement improvements directly in code, infrastructure and pipelines. We are looking for someone who proactively investigates emerging threats, takes ownership of our DevSecOps tooling and works closely with enginee",
+      "tags": [
+        "IT Security"
+      ],
+      "employment": "Permanent employment (unbefristeter arbeitsvertrag), professional / experienced",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 31,
+      "matched": [
+        "ai",
+        "prompt",
+        "python",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170788",
+      "title": "Integrations Developer",
+      "company": "StackAdapt",
+      "location": "Canada,  USA",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170788-integrations-developer",
+      "posted_at": "2026-12-23T09:19:59.000Z",
+      "description": "StackAdapt is the leading technology company that empowers marketers to reach, engage, and convert audiences with precision. With 465 billion automated optimizations per second, the AI-powered StackAdapt Marketing Platform seamlessly connects brand and performance marketing to drive measurable results across the entire customer journey. The most forward-thinking marketers choose StackAdapt to orch",
+      "tags": [
+        "Software Engineering",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Software Engineering",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 31,
+      "matched": [
+        "ai",
+        "python",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170786",
+      "title": "Application Integration Developer",
+      "company": "Nebius",
+      "location": "Europe",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170786-application-integration-developer-3",
+      "posted_at": "2026-12-23T09:19:54.000Z",
+      "description": "About Nebius : Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure. Built by engineers, for engineers. From large-scale GPU orchestration to i",
+      "tags": [
+        "Software Engineering",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Software Engineering",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 31,
+      "matched": [
+        "ai",
+        "python",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-gtm-engineer-london-old-street-88713",
+      "title": "GTM Engineer (London)",
+      "company": "Granola",
+      "location": "London",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/granola/gtm-engineer-london-old-street-88713",
+      "posted_at": "2026-12-23T18:40:20.000Z",
+      "description": "Location: London (In-office) Team: GTM Operations Full-Time About Us We’re Team Granola 👋, building tools that help humans think and work better. What began as an AI notepad for back-to-back meetings has become a shared team workspace and second brain. Granola spreads organically inside companies, often starting with a senior leader and quickly cascading across teams. Today, Granola is used at ma",
+      "tags": [
+        "Operations"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 29,
+      "matched": [
+        "typescript",
+        "ai",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Himalayas",
+      "source_url": "https://himalayas.app",
+      "id": "himalayas-https://himalayas.app/companies/fcamara/jobs/arquiteto-a-de-software-security-by-design-e-devsecops-ia-fcamara",
+      "title": "Arquiteto(a) de Software – Security by Design e DevSecOps (IA)",
+      "company": "FCamara",
+      "location": "Brazil",
+      "remote": true,
+      "url": "https://himalayas.app/companies/fcamara/jobs/arquiteto-a-de-software-security-by-design-e-devsecops-ia",
+      "posted_at": "2026-12-23T18:19:35.000Z",
+      "description": "A FCamara está em busca de um(a) Arquiteto(a) de Software - Security by Design e DevSecOps (IA) para atuar em parceria com uma empresa do segmento educacional. Sobre a Posição Estamos buscando uma pessoa Arquiteta de Software para fazer da segurança parte do desenho das nossas aplicações, e não uma etapa no fim do ciclo. Você vai definir e evoluir a arquitetura de segurança das aplicações existent",
+      "tags": [
+        "Mid-level",
+        "Developer",
+        "Software-Architect",
+        "Security-Architect",
+        "DevSecOps-Engineer",
+        "Cloud-Security-Architect"
+      ],
+      "employment": "Contractor",
+      "salary": "",
+      "category": "Developer",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 29,
+      "matched": [
+        "ai",
+        "llm",
+        "prompt"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
+      "title": "Forward Deployed Robotics Engineer – Hardware, Software & Customer Installations (m/f/d)",
+      "company": "Batch Robotics GmbH",
+      "location": "Munich",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/batch-robotics-gmbh/forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
+      "posted_at": "2026-12-23T16:30:45.000Z",
+      "description": "Batch Robotics is revolutionizing how robots operate in factories — not through rigid programming or teaching by human demonstration, but with smart perception and AI intelligence. We are a team of 8 motivated people with 50 years of experience in industry and robotics. Our mission is to make robots smarter and more flexible, enabling batch-size-1 automation for surface treatment economically. Our",
+      "tags": [
+        "Automation Engineering"
+      ],
+      "employment": "Permanent employment (unbefristeter arbeitsvertrag), professional / experienced",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 29,
+      "matched": [
+        "ai",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170894",
+      "title": "Research Engineer / Scientist - Reinforcement Learning",
+      "company": "Prime Intellect",
+      "location": "USA",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170894-research-engineer-scientist-reinforcement-learning",
+      "posted_at": "2026-12-23T16:26:53.000Z",
+      "description": "Own Your Intelligence Prime Intellect is building the open superintelligence stack: the infrastructure frontier AI labs build internally, made available to every ambitious AI team. We believe every company should own the entire process of building and improving its models. Teams working in scientific discovery, chip design, finance, and other specialized domains know their problems in far greater ",
+      "tags": [
+        "Data Science & Analytics",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Data Science & Analytics",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 29,
+      "matched": [
+        "ai",
+        "python",
+        "remote"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Jobicy",
+      "source_url": "https://jobicy.com",
+      "id": "jobicy-170890",
+      "title": "Application Security Engineer (m/f/d)",
+      "company": "SoSafe",
+      "location": "Germany,  UK",
+      "remote": true,
+      "url": "https://jobicy.com/jobs/170890-application-security-engineer-m-f-d",
+      "posted_at": "2026-12-23T16:26:47.000Z",
+      "description": "Application Security Engineer (m/f/d) SoSafe has the ambition to become the leading human risk management provider in Europe. Our award-winning awareness platform triggers behavioural change by providing effective and engaging training and simulations on cybersecurity and data protection. Cybercrime is costing the world >$10 trillion annually and growing by 15% p.a. - we invite you to be part of t",
+      "tags": [
+        "Cybersecurity",
+        "Full-Time"
+      ],
+      "employment": "Full-Time",
+      "salary": "",
+      "category": "Cybersecurity",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 29,
+      "matched": [
+        "javascript",
+        "typescript",
+        "automation"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-forward-deployed-engineer-london-407864",
+      "title": "Forward Deployed Engineer",
+      "company": "Stuut Ai",
+      "location": "London",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/stuut-ai/forward-deployed-engineer-london-407864",
+      "posted_at": "2026-12-23T18:40:20.000Z",
+      "description": "About Stuut Stuut is the AI coworker that runs order-to-cash for the world’s leading enterprises. Across order management, credit, collections, payments, cash application, disputes and deductions, Stuut does the work end to end and keeps going until the cash hits the bank. Over 150 companies, spanning the mid-market to the Fortune 50, including Honeywell, ZoomInfo and PerkinElmer, use Stuut to unl",
+      "tags": [
+        "Engineering"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 28,
+      "matched": [
+        "ai",
+        "llm",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-legal-counsel-maternity-leave-cover-7-month-contract-london-294614",
+      "title": "Legal Counsel (Maternity Leave Cover) 7 month Contract",
+      "company": "Beamery",
+      "location": "London, UK",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/beamery/legal-counsel-maternity-leave-cover-7-month-contract-london-294614",
+      "posted_at": "2026-12-23T18:40:17.000Z",
+      "description": "ABOUT BEAMERY With the rapid expansion of AI and automation, the future of work has never been more challenging for organizations. Beamery's unique jobs, skills and tasks data platform helps organizations navigate these challenges and make more informed decisions across Talent Lifecycle Management. Our solutions power recruitment, mobility, upskilling, diversity, work architecture and workforce pl",
+      "tags": [
+        "Legal"
+      ],
+      "employment": "Full Time",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 28,
+      "matched": [
+        "ai",
+        "automation",
+        "agent"
+      ],
+      "seniority": "unspecified"
+    },
+    {
+      "source": "Arbeitnow",
+      "source_url": "https://www.arbeitnow.com",
+      "id": "arbeitnow-forward-deployed-engineer-amsterdam-255167",
+      "title": "Forward Deployed Engineer",
+      "company": "Bit",
+      "location": "Amsterdam, Noord-Holland, Netherlands",
+      "remote": false,
+      "url": "https://www.arbeitnow.nl/jobs/companies/bit/forward-deployed-engineer-amsterdam-255167",
+      "posted_at": "2026-12-23T18:31:36.000Z",
+      "description": "Over jou Jij bent een tech nerd met een hart voor AI en innovatie. De nieuwste papers lees je voor de lol, en je wilt weten hoe je ze vandaag nog laat werken voor een klant. Je programmeert steengoed, maar je krijgt minstens zoveel energie van het gesprek met klanten en het team. Je hebt al wat ervaring op zak, vindt jezelf talentvol en ambitieus, en wilt nog heel veel leren. Tijd voor de volgende",
+      "tags": [
+        "Studio"
+      ],
+      "employment": "Mid, fulltime fixed term",
+      "salary": "",
+      "category": "",
+      "method": "form",
+      "note": "Application form on the company / board page",
+      "score": 28,
+      "matched": [
+        "ai",
+        "machine learning",
+        "python"
       ],
       "seniority": "unspecified"
     }

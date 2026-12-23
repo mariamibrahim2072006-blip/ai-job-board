@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { collect, telegramDigest } from '../lib/collect.js';
 
-const feed = await collect({ limit: 60 });
+const feed = await collect({ limit: 80 });
 writeFileSync(new URL('../jobs.json', import.meta.url), JSON.stringify(feed, null, 2));
 console.log(`pulled ${feed.total_pulled} · unique ${feed.total_unique} · shown ${feed.jobs.length} in ${feed.took_ms}ms`);
 for (const s of feed.sources) console.log(` - ${s.name}: ${s.ok ? s.count + ' jobs' : 'FAILED ' + s.error}`);

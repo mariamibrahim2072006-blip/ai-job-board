@@ -39,6 +39,7 @@ body{
 .controls input,.controls select,.controls .toggle{
   background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
 .controls input{flex:1 1 260px;min-width:220px}
+.controls .toggle input{flex:0 0 auto;min-width:0;width:15px;height:15px;accent-color:#2ee6a8}
 .controls input:focus,.controls select:focus{border-color:#2f4a76}
 .toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;flex:0 0 auto;white-space:nowrap}
 .sources-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}

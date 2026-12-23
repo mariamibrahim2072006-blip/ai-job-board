@@ -140,12 +140,13 @@ function jobCard(job) {
 
 function buildDigest() {
   const top = visibleJobs().slice(0, 8);
-  const lines = ['🤖 وظائف جديدة النهاردة — AI Job Board',
-    `${state.feed.jobs.length} وظيفة متطابقة من ${state.feed.sources.filter((s) => s.ok).length} مصادر`, ''];
+  const live = state.feed.sources.filter((s) => s.ok).length;
+  const lines = ['وظائف جديدة النهاردة — AI Job Board',
+    `${state.feed.jobs.length} وظيفة متطابقة من ${live} مصادر · ${new Date(state.feed.generated_at).toISOString().slice(0, 16).replace('T', ' ')} UTC`, ''];
   top.forEach((j, i) => {
-    const route = j.method === 'email' ? `✉️ email: ${j.email}` : `📝 ${j.method === 'form' ? 'application form' : 'listing'}`;
+    const route = j.method === 'email' ? `apply by email: ${j.email}` : `${j.method === 'form' ? 'application form' : 'open listing'}`;
     lines.push(`${i + 1}. ${j.title}`);
-    lines.push(`   ${j.company || '—'} · ${j.location || 'Remote'} · score ${j.score}`);
+    lines.push(`   ${j.company || '—'} · ${j.location || 'Remote'} · match ${j.score}`);
     lines.push(`   ${route} · ${j.url}`);
     lines.push('');
   });
