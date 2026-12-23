@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node scripts/dev-server.js",
     "feed": "node scripts/build-feed.js",
-    "collect": "python3 collector/collect.py"
+    "collect": "python3 collector/collect.py",
+    "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": "22.x"

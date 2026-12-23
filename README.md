@@ -36,7 +36,7 @@ and cover letter per job, reads employer replies to move applications, and pushe
 | Inbox watcher | `lib/inbox.js`, `api/inbox.js` | classifies employer replies (acknowledged / rejected / interview), matches them to the right application, and moves it with the email id as evidence. |
 | Forms layer | `api/submit.js`, `api/test-ats.js` | submits only to the test tenant we own; refuses every real employer with `no_public_endpoint`. |
 | Admin | `admin.html`, `api/status.js` | per-source health, collector runs, applications by status, alert when a source is failing. |
-| Tests | `tests/state.test.js` | 13 tests over the state machine, the needs-you rules, the submit guard, inbox classification/matching, dedupe, scoring and the tailoring trace. `node --test tests/` |
+| Tests | `tests/state.test.js` | 13 tests over the state machine, the needs-you rules, the submit guard, inbox classification/matching, dedupe, scoring and the tailoring trace. `npm test` |
 
 ## What is real today (verified, not assumed)
 
@@ -81,7 +81,7 @@ and cover letter per job, reads employer replies to move applications, and pushe
 ```bash
 node scripts/build-feed.js             # one offline pull -> jobs.json
 python3 collector/collect.py --dry-run # collector without writing
-node --test tests/                     # the test suite
+npm test                               # the test suite
 npx serve .                            # static preview
 ```
 
