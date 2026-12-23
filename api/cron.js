@@ -1,5 +1,5 @@
 import { ingest } from '../lib/collect.js';
-import { listJobs } from '../lib/store.js';
+import { listJobs, recordRun } from '../lib/store.js';
 import { hasDb } from '../lib/db.js';
 import { sendTelegram, telegramConfig } from '../lib/telegram.js';
 import { digestFrom } from './refresh.js';
@@ -14,6 +14,8 @@ export default async function handler(req, res) {
   }
   try {
     const summary = await ingest();
+    await recordRun({ tookMs: summary.took_ms, pulled: summary.pulled, unique: summary.unique, stored: summary.stored,
+      failed: (summary.sources || []).filter((s) => !s.ok).map((s) => s.name), runner: 'api/cron' });
     const jobs = await listJobs({ limit: 80 });
     const emailJobs = jobs.filter((j) => j.apply_method === 'email').length;
     const cfg = telegramConfig();

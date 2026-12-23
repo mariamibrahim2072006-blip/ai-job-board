@@ -1,16 +1,19 @@
 import { sql, hasDb } from '../lib/db.js';
 import { getAnswers, setApplicationStatus, requestSubmit } from '../lib/store.js';
+import { requireUser } from '../lib/auth.js';
 
 // The forms layer: one real end-to-end submit, only against the test tenant we control.
 // POST {job_id, user_key}
 export default async function handler(req, res) {
   if (!hasDb()) { res.status(503).json({ error: 'DATABASE_URL not configured' }); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
+  const user = await requireUser(req, res);
+  if (!user) return;
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const jobId = String(body.job_id || '');
-    const userKey = String(body.user_key || '').slice(0, 80);
-    if (!jobId || !userKey) { res.status(400).json({ error: 'job_id and user_key are required' }); return; }
+    const userKey = user.userKey;
+    if (!jobId) { res.status(400).json({ error: 'job_id is required' }); return; }
 
     const jobRows = await sql().query(`SELECT id, title, company, apply_method, ats, url FROM jobs WHERE id=$1`, [jobId]);
     if (!jobRows.length) { res.status(404).json({ error: 'unknown job' }); return; }

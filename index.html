@@ -6,7 +6,7 @@
 <title>AI Job Board — live feed</title>
 <meta name="description" content="Live AI job board: pulls jobs from public job APIs, dedupes, ranks them for a profile, and pushes a digest to Telegram." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Cpath d='M9 21l7-11 7 11z' fill='%230b1020'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./styles.css?v=7" />
+<link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
 <header class="topbar">
@@ -19,6 +19,10 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <span id="who" class="who"></span>
+      <a href="./admin.html" class="btn ghost" id="admin-link">Admin</a>
+      <button id="profile-btn" class="btn ghost" type="button">Profile &amp; CV</button>
+      <button id="signout" class="btn ghost" type="button">Sign out</button>
       <span id="status-dot" class="dot" title="feed status"></span>
       <span id="updated" class="updated">loading…</span>
       <button id="refresh" class="btn ghost" type="button">Refresh</button>
@@ -26,7 +30,43 @@
   </div>
 </header>
 
-<main class="wrap">
+<section id="auth" class="wrap auth-wrap" hidden>
+  <div class="auth-card">
+    <h2>Sign in to your job workspace</h2>
+    <p class="muted">Your applications, answers and status history belong to your account only.</p>
+    <label>Email</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
+    <label>Password</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="at least 8 characters" />
+    <label>Name <span class="muted">(sign up only)</span></label><input id="auth-name" type="text" autocomplete="name" placeholder="your name" />
+    <div class="auth-actions">
+      <button id="auth-login" class="btn" type="button">Sign in</button>
+      <button id="auth-signup" class="btn ghost" type="button">Create account</button>
+    </div>
+    <p id="auth-msg" class="auth-msg" hidden></p>
+  </div>
+</section>
+
+<section class="wrap" id="profile-panel" hidden>
+  <div class="card profile-card">
+    <h2>Profile &amp; CV</h2>
+    <p class="muted">Paste your CV or upload a .txt/.md file. Only what your CV says is stored, and every generated line is traced back to it.</p>
+    <textarea id="cv-text" rows="8" placeholder="Paste your CV text here…"></textarea>
+    <div class="row-actions" style="margin-top:10px">
+      <input id="cv-file" type="file" accept=".txt,.md,text/plain" class="mini" />
+      <button id="cv-parse" class="btn" type="button">Parse CV</button>
+      <button id="profile-close" class="btn ghost" type="button">Close</button>
+    </div>
+    <p id="cv-msg" class="muted" style="margin-top:10px"></p>
+    <div id="profile-fields" class="fields"></div>
+    <div id="tailor-out" hidden>
+      <h3 id="tailor-title">Tailored documents</h3>
+      <pre id="tailor-cv" class="doc"></pre>
+      <pre id="tailor-letter" class="doc"></pre>
+      <details><summary class="muted">Where each line came from</summary><div id="tailor-trace" class="trace"></div></details>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="app-main" hidden>
   <section class="stats" id="stats">
     <div class="stat"><span class="stat-num" id="s-jobs">—</span><span class="stat-label">jobs in feed</span></div>
     <div class="stat"><span class="stat-num" id="s-unique">—</span><span class="stat-label">unique after dedupe</span></div>
@@ -48,6 +88,7 @@
       <option value="needs_you">Needs you</option>
       <option value="submitted">Submitted</option>
       <option value="acknowledged">Acknowledged</option>
+      <option value="interview">Interview</option>
       <option value="queued">Queued</option>
       <option value="filled">Filled</option>
       <option value="rejected">Rejected</option>
@@ -102,6 +143,6 @@
   <span>Sources: Remotive · Arbeitnow · Jobicy · Himalayas · RemoteOK — each job links back to its source listing.</span>
 </footer>
 
-<script src="./app.js?v=9"></script>
+<script src="./app.js?v=14"></script>
 </body>
 </html>

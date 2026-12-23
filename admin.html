@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Job Board — pipeline admin</title>
+<link rel="stylesheet" href="./styles.css?v=10" />
+<style>
+  .admin-wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  .bad{color:#ffb3b3}
+  .good{color:#9ff5d6}
+  .alert{border:1px solid #5c2626;background:#1b1010;color:#ffb3b3;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="brand" style="margin-bottom:18px">
+    <span class="mark">▲</span>
+    <div><h1>Pipeline admin</h1><p class="brand-sub">source health · collector runs · applications by status</p></div>
+  </div>
+  <div id="alerts"></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h2>Sources</h2><div id="sources"></div></div>
+    <div class="card"><h2>Applications by status</h2><div id="bystatus"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Collector runs</h2><div id="runs"></div></div>
+  <p class="tiny">Data from <code>/api/status?admin=1</code>. Alerts fire when a source has consecutive failures or a stored error.</p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const when = (s) => s ? new Date(s).toLocaleString() : '—';
+
+async function load() {
+  const res = await fetch('/api/status?admin=1');
+  const data = await res.json();
+  if (!res.ok) { $('alerts').append(el('div', 'alert', data.error || 'could not load')); return; }
+
+  $('alerts').replaceChildren();
+  if ((data.alerts || []).length) {
+    const box = el('div', 'alert');
+    box.textContent = 'Source failing: ' + data.alerts.map((a) => `${a.source} (${a.failures} consecutive, ${a.last_error || ''})`).join(' · ');
+    $('alerts').append(box);
+  }
+
+  const s = $('stats'); s.replaceChildren();
+  [['jobs stored', data.counts.total], ['apply by email', data.counts.email], ['sources', data.sources.length], ['runs recorded', (data.runs || []).length]].forEach(([label, value]) => {
+    const d = el('div', 'stat'); d.append(el('span', 'stat-num', String(value)), el('span', 'stat-label', label)); s.append(d);
+  });
+
+  const st = el('table');
+  st.innerHTML = '<thead><tr><th>Source</th><th>Last ok</th><th>Jobs</th><th>Failures</th><th>Last error</th></tr></thead>';
+  const tb = el('tbody');
+  (data.sources || []).forEach((x) => {
+    const tr = el('tr');
+    tr.append(el('td', null, x.name));
+    tr.append(el('td', null, when(x.last_ok_at)));
+    tr.append(el('td', null, String(x.jobs_last_run)));
+    tr.append(el('td', x.consecutive_failures ? 'bad' : 'good', String(x.consecutive_failures)));
+    tr.append(el('td', x.last_error ? 'bad' : null, x.last_error || '—'));
+    tb.append(tr);
+  });
+  st.append(tb); $('sources').replaceChildren(st);
+
+  const bs = el('table');
+  bs.innerHTML = '<thead><tr><th>Status</th><th>Count</th></tr></thead>';
+  const bb = el('tbody');
+  (data.applications_by_status || []).forEach((r) => {
+    const tr = el('tr'); tr.append(el('td', null, r.status), el('td', null, String(r.n))); bb.append(tr);
+  });
+  bs.append(bb); $('bystatus').replaceChildren(bs);
+
+  const rt = el('table');
+  rt.innerHTML = '<thead><tr><th>Started</th><th>Runner</th><th>Pulled</th><th>Unique</th><th>Stored</th><th>Took</th><th>Failed sources</th></tr></thead>';
+  const rb = el('tbody');
+  (data.runs || []).forEach((r) => {
+    const tr = el('tr');
+    tr.append(el('td', null, when(r.started_at)), el('td', null, r.runner || '—'), el('td', null, String(r.pulled ?? '—')),
+      el('td', null, String(r.unique_jobs ?? '—')), el('td', null, String(r.stored ?? '—')),
+      el('td', null, r.took_ms ? r.took_ms + ' ms' : '—'),
+      el('td', (r.failed_sources || []).length ? 'bad' : null, (r.failed_sources || []).join(', ') || '—'));
+    rb.append(tr);
+  });
+  rt.append(rb);
+  if (!(data.runs || []).length) $('runs').replaceChildren(el('p', 'muted', 'No runs recorded yet. Trigger /api/cron to record one.'));
+  else $('runs').replaceChildren(rt);
+}
+load();
+</script>
+</body>
+</html>

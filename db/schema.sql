@@ -94,3 +94,31 @@ CREATE TABLE IF NOT EXISTS test_ats_submissions (
   payload          JSONB NOT NULL,
   received_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Accounts and sessions (phase 7). user_key on applications/answers holds 'u<id>'.
+CREATE TABLE IF NOT EXISTS users (
+  id            BIGSERIAL PRIMARY KEY,
+  email         TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  name          TEXT,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token      TEXT PRIMARY KEY,
+  user_id    BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions (user_id);
+
+CREATE TABLE IF NOT EXISTS collector_runs (
+  id         BIGSERIAL PRIMARY KEY,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  took_ms    INTEGER,
+  pulled     INTEGER,
+  unique_jobs INTEGER,
+  stored     INTEGER,
+  failed_sources TEXT[],
+  runner     TEXT
+);

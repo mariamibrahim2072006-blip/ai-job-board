@@ -1,15 +1,17 @@
 import { setApplicationStatus, listApplications, applicationHistory, requestSubmit, STATUSES, TRANSITIONS } from '../lib/store.js';
 import { hasDb } from '../lib/db.js';
+import { requireUser } from '../lib/auth.js';
 
 // GET  /api/applications?user_key=...            -> every application for that user
 // GET  /api/applications?user_key=...&job_id=... -> that job's status history
 // POST /api/applications {job_id,user_key,status,note,evidence,channel}
 export default async function handler(req, res) {
   if (!hasDb()) { res.status(503).json({ error: 'DATABASE_URL not configured' }); return; }
+  const user = await requireUser(req, res);
+  if (!user) return;
   try {
     if (req.method === 'GET') {
-      const userKey = String((req.query && req.query.user_key) || '').slice(0, 80);
-      if (!userKey) { res.status(400).json({ error: 'user_key required' }); return; }
+      const userKey = user.userKey;
       if (req.query.job_id) {
         res.status(200).json({ history: await applicationHistory(userKey, String(req.query.job_id)) });
         return;
@@ -20,13 +22,13 @@ export default async function handler(req, res) {
     }
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-      const userKey = String(body.user_key || '').slice(0, 80);
+      const userKey = user.userKey;
       if (body.action === 'submit') {
-        if (!userKey || !body.job_id) { res.status(400).json({ error: 'user_key and job_id are required' }); return; }
+        if (!body.job_id) { res.status(400).json({ error: 'job_id is required' }); return; }
         res.status(200).json(await requestSubmit({ jobId: String(body.job_id), userKey }));
         return;
       }
-      if (!userKey || !body.job_id || !body.status) { res.status(400).json({ error: 'user_key, job_id and status are required' }); return; }
+      if (!body.job_id || !body.status) { res.status(400).json({ error: 'job_id and status are required' }); return; }
       const out = await setApplicationStatus({
         jobId: String(body.job_id), userKey, status: String(body.status),
         note: body.note ? String(body.note).slice(0, 500) : null,

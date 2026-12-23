@@ -1,0 +1,23 @@
+[
+  {
+    "id": "msg-1001",
+    "from": "talent@fluence-international.example",
+    "subject": "We received your application - Full-Stack Developer",
+    "date": "2026-12-20T09:12:00Z",
+    "body": "Hello, thank you for applying for the Full-Stack Developer role. Your application has been received and is under review by the hiring team."
+  },
+  {
+    "id": "msg-1002",
+    "from": "recruiting@yellowtail-conclusion.example",
+    "subject": "Update on your application - Junior/Medior AI Engineer",
+    "date": "2026-12-21T14:40:00Z",
+    "body": "Thank you for your interest. Unfortunately we will not be moving forward with your application for the Junior/Medior AI Engineer position, as we have progressed other candidates."
+  },
+  {
+    "id": "msg-1003",
+    "from": "careers@yellowtail-conclusion.example",
+    "subject": "Interview invitation - Junior/Medior AI Consultant",
+    "date": "2026-12-22T08:05:00Z",
+    "body": "We would like to invite you to a first interview for the Junior/Medior AI Consultant role. Please share your availability for a 30 minute call this week."
+  }
+]

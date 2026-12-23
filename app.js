@@ -1,13 +1,4 @@
-const state = { feed: null, jobs: [], apps: new Map(), needs: [], q: '', source: '', method: '', sort: 'score', onlyApplied: false, statusFilter: '', transitions: {} };
-const KEY_STORE = 'jobboard.user_key';
-const userKey = (() => {
-  // ?user=name lets a demo open a populated workspace; otherwise a per-browser key.
-  const fromUrl = new URLSearchParams(location.search).get('user');
-  if (fromUrl) { localStorage.setItem(KEY_STORE, fromUrl); return fromUrl; }
-  let k = localStorage.getItem(KEY_STORE);
-  if (!k) { k = 'user-' + Math.random().toString(36).slice(2, 10); localStorage.setItem(KEY_STORE, k); }
-  return k;
-})();
+const state = { feed: null, jobs: [], apps: new Map(), needs: [], user: null, q: '', source: '', method: '', sort: 'score', onlyApplied: false, statusFilter: '', transitions: {} };
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -19,7 +10,7 @@ const ago = (iso) => {
   if (h < 24) return `${Math.round(h)}h ago`;
   return `${Math.round(h / 24)}d ago`;
 };
-const STATUS_LABEL = { discovered: 'seen', queued: 'queued', needs_you: 'needs you', filled: 'filled', submitted: 'submitted', acknowledged: 'acknowledged', rejected: 'rejected' };
+const STATUS_LABEL = { discovered: 'seen', queued: 'queued', needs_you: 'needs you', filled: 'filled', submitted: 'submitted', acknowledged: 'acknowledged', interview: 'interview', rejected: 'rejected' };
 
 async function api(path, opts) {
   const res = await fetch(path, opts);
@@ -33,12 +24,12 @@ async function loadFeed() {
 }
 
 async function loadNeeds() {
-  const data = await api('/api/needs-you?user_key=' + encodeURIComponent(userKey));
-  state.needs = data.items || [];
+  const data = await api('/api/profile');
+  state.needs = data.needs_you || [];
 }
 
 async function loadApplications() {
-  const data = await api('/api/applications?user_key=' + encodeURIComponent(userKey));
+  const data = await api('/api/applications');
   state.apps = new Map((data.applications || []).map((a) => [a.job_id, a]));
   state.transitions = data.transitions || {};
 }
@@ -50,12 +41,12 @@ async function submitApplication(job) {
     ? await api('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ job_id: jobId, user_key: userKey }),
+        body: JSON.stringify({ job_id: jobId }),
       }).catch((err) => ({ status: 'error', detail: err.message }))
     : await api('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ job_id: jobId, user_key: userKey, action: 'submit' }),
+        body: JSON.stringify({ job_id: jobId, action: 'submit' }),
       });
   await loadApplications();
   await loadNeeds();
@@ -71,10 +62,10 @@ async function submitApplication(job) {
 
 async function answerField(item, value, host) {
   if (!value.trim()) return;
-  await api('/api/answers', {
+  await api('/api/profile', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_key: userKey, field_key: item.field_key, value, provenance: 'user_typed', source_ref: 'dashboard' }),
+    body: JSON.stringify({ field_key: item.field_key, value, provenance: 'user_typed', source_ref: 'dashboard' }),
   });
   await loadNeeds();
   render();
@@ -121,14 +112,14 @@ async function setStatus(jobId, status) {
   await api('/api/applications', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ job_id: jobId, user_key: userKey, status, evidence: 'dashboard' }),
+    body: JSON.stringify({ job_id: jobId, status, evidence: 'dashboard' }),
   });
   await loadApplications();
   render();
 }
 
 async function showHistory(jobId, host) {
-  const data = await api(`/api/applications?user_key=${encodeURIComponent(userKey)}&job_id=${encodeURIComponent(jobId)}`);
+  const data = await api(`/api/applications?job_id=${encodeURIComponent(jobId)}`);
   const list = el('div', 'history');
   if (!data.history || !data.history.length) list.append(el('div', 'hitem', 'no status history yet'));
   (data.history || []).forEach((h) => {
@@ -241,6 +232,10 @@ function jobCard(job) {
     try { await submitApplication(job); } catch (err) { submitBtn.disabled = false; alert(err.message); }
   });
   actions.append(submitBtn);
+  const tailorBtn = el('button', 'mini', 'Tailor CV');
+  tailorBtn.type = 'button';
+  tailorBtn.addEventListener('click', () => tailorFor(job.id));
+  actions.append(tailorBtn);
   const histBtn = el('button', 'mini', 'history');
   histBtn.type = 'button';
   histBtn.addEventListener('click', () => showHistory(job.id, card));
@@ -276,19 +271,131 @@ function render() {
   $('digest').textContent = state.feed ? buildDigest() : '—';
 }
 
+function renderAuth(message) {
+  const box = $('auth');
+  box.hidden = false;
+  $('app-main').hidden = true;
+  if (message) $('auth-msg').textContent = message;
+  $('auth-msg').hidden = !message;
+}
+
 async function boot() {
   try {
+    const who = await api('/api/auth');
+    state.user = who.user;
+    if (!state.user) { $('signout').hidden = true; $('who').hidden = true; renderAuth(); return; }
+    $('signout').hidden = false; $('who').hidden = false;
+    $('auth').hidden = true;
+    $('app-main').hidden = false;
+    $('who').textContent = state.user.email;
     state.feed = await loadFeed();
     state.jobs = state.feed.jobs || [];
     await loadApplications();
     await loadNeeds();
     render();
   } catch (err) {
+    if (String(err.message).includes('sign in')) { renderAuth(); return; }
     $('status-dot').className = 'dot bad';
     $('updated').textContent = 'feed unavailable';
     $('jobs').replaceChildren(el('p', 'empty', 'Could not load the feed: ' + err.message));
   }
 }
+
+async function authAction(action) {
+  const email = $('auth-email').value.trim();
+  const password = $('auth-password').value;
+  const name = $('auth-name').value.trim();
+  $('auth-msg').hidden = true;
+  try {
+    await api('/api/auth', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, email, password, name }),
+    });
+    location.reload();
+  } catch (err) {
+    $('auth-msg').textContent = err.message;
+    $('auth-msg').hidden = false;
+  }
+}
+
+// ---- profile & CV ----
+function showProfile() {
+  $('profile-panel').hidden = false;
+  $('app-main').hidden = true;
+  $('profile-panel').scrollIntoView({ block: 'start' });
+}
+
+async function loadProfileFields() {
+  const data = await api('/api/profile');
+  const box = $('profile-fields');
+  box.replaceChildren();
+  (data.answers || []).forEach((a) => {
+    box.append(el('div', 'k', a.field_key));
+    box.append(el('div', 'v', a.value.length > 300 ? a.value.slice(0, 300) + '…' : a.value));
+  });
+  if (!(data.answers || []).length) box.append(el('div', 'k', 'nothing stored yet'));
+}
+
+async function parseCv() {
+  const text = $('cv-text').value.trim();
+  if (!text) { $('cv-msg').textContent = 'Paste the CV text or choose a file first.'; return; }
+  $('cv-msg').textContent = 'Parsing…';
+  try {
+    const out = await api('/api/profile', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cv_text: text }),
+    });
+    $('cv-msg').textContent = 'Parsed and stored: ' + (out.stored || []).join(', ');
+    await loadProfileFields();
+  } catch (err) { $('cv-msg').textContent = err.message; }
+}
+
+async function tailorFor(jobId) {
+  showProfile();
+  $('tailor-out').hidden = false;
+  $('tailor-title').textContent = 'Tailored documents — building…';
+  try {
+    const out = await api('/api/profile', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'tailor', job_id: jobId }),
+    });
+    $('tailor-title').textContent = `Tailored for ${out.job.title}${out.job.company ? ' — ' + out.job.company : ''}`;
+    $('tailor-cv').textContent = out.cv_text;
+    $('tailor-letter').textContent = out.cover_letter;
+    const trace = $('tailor-trace'); trace.replaceChildren();
+    (out.trace || []).forEach((t) => {
+      const row = el('div');
+      row.append(el('span', 'src', t.source + ': '));
+      row.append(document.createTextNode(t.line.slice(0, 120)));
+      trace.append(row);
+    });
+    if ((out.missing || []).length) {
+      const warn = el('div', 'auth-msg', 'Missing from your profile, so left out: ' + out.missing.join(', '));
+      trace.append(warn);
+    }
+  } catch (err) { $('tailor-title').textContent = 'Could not build documents: ' + err.message; }
+}
+
+$('profile-btn').addEventListener('click', () => {
+  const showing = !$('profile-panel').hidden;
+  $('profile-panel').hidden = showing;
+  $('app-main').hidden = !showing;
+  if (!showing) loadProfileFields();
+});
+$('profile-close').addEventListener('click', () => { $('profile-panel').hidden = true; $('app-main').hidden = false; });
+$('cv-parse').addEventListener('click', parseCv);
+$('cv-file').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  $('cv-text').value = await file.text();
+});
+
+$('auth-login').addEventListener('click', () => authAction('login'));
+$('auth-signup').addEventListener('click', () => authAction('signup'));
+$('signout').addEventListener('click', async () => {
+  await api('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
+  location.reload();
+});
 
 $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 $('source').addEventListener('change', (e) => { state.source = e.target.value; render(); });

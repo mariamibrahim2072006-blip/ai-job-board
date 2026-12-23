@@ -302,7 +302,8 @@ def run(dry_run=False, api_base=None, token=None):
     stored, batches = 0, 0
     for i in range(0, len(ranked), 200):
         chunk = ranked[i:i + 200]
-        payload = json.dumps({"jobs": chunk, "sources": health if i == 0 else []}).encode()
+        payload = json.dumps({"jobs": chunk, "sources": health if i == 0 else [], "runner": "python",
+                              "pulled": len(jobs), "unique": len(ranked), "took_ms": int((time.time() - started) * 1000)}).encode()
         req = urllib.request.Request(f"{api_base}/api/ingest", data=payload, method="POST",
                                      headers={"Content-Type": "application/json", "x-ingest-token": token,
                                               "User-Agent": UA})
@@ -311,7 +312,8 @@ def run(dry_run=False, api_base=None, token=None):
         stored += result.get("stored", 0)
         batches += 1
     log(f"ingest: stored {stored} across {batches} batch(es)")
-    return {"pulled": len(jobs), "unique": len(ranked), "stored": stored, "batches": batches, "sources": health}
+    return {"pulled": len(jobs), "unique": len(ranked), "stored": stored, "batches": batches, "sources": health,
+            "took_ms": int((time.time() - started) * 1000)}
 
 
 if __name__ == "__main__":
