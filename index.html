@@ -6,7 +6,7 @@
 <title>AI Job Board — live feed</title>
 <meta name="description" content="Live AI job board: pulls jobs from public job APIs, dedupes, ranks them for a profile, and pushes a digest to Telegram." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Cpath d='M9 21l7-11 7 11z' fill='%230b1020'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./styles.css?v=5" />
+<link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
 <header class="topbar">
@@ -43,6 +43,15 @@
       <option value="email">Apply by email</option>
       <option value="form">Application form</option>
     </select>
+    <select id="statusFilter">
+      <option value="">Any status</option>
+      <option value="needs_you">Needs you</option>
+      <option value="submitted">Submitted</option>
+      <option value="acknowledged">Acknowledged</option>
+      <option value="queued">Queued</option>
+      <option value="filled">Filled</option>
+      <option value="rejected">Rejected</option>
+    </select>
     <select id="sort">
       <option value="score">Best match</option>
       <option value="new">Newest</option>
@@ -58,6 +67,15 @@
       <p id="empty" class="empty" hidden>No jobs match these filters.</p>
     </div>
     <aside class="side">
+      <div class="card" id="apps-card">
+        <h2>My applications <span id="apps-count" class="pill">0</span></h2>
+        <div id="apps-list" class="needs"></div>
+      </div>
+      <div class="card" id="needs-card">
+        <h2>Needs you <span id="needs-count" class="pill">0</span></h2>
+        <p class="muted">Only you can answer these. Nothing is sent to an employer until every field has a real answer with its source recorded.</p>
+        <div id="needs-list" class="needs"></div>
+      </div>
       <div class="card">
         <h2>Telegram digest</h2>
         <p class="muted">Each scheduled refresh rebuilds this feed and pushes the top 8 jobs to the Telegram channel, with the apply route for each one.</p>
@@ -84,6 +102,6 @@
   <span>Sources: Remotive · Arbeitnow · Jobicy · Himalayas · RemoteOK — each job links back to its source listing.</span>
 </footer>
 
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=8"></script>
 </body>
 </html>

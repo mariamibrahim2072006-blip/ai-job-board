@@ -6,7 +6,8 @@
   "description": "AI job board: pulls jobs from public job APIs, normalizes, dedupes, ranks, and pushes a digest to Telegram.",
   "scripts": {
     "dev": "node scripts/dev-server.js",
-    "feed": "node scripts/build-feed.js"
+    "feed": "node scripts/build-feed.js",
+    "collect": "python3 collector/collect.py"
   },
   "engines": {
     "node": "22.x"

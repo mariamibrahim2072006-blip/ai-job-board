@@ -84,3 +84,13 @@ CREATE TABLE IF NOT EXISTS needs_you (
   resolved_at    TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS needs_you_open_idx ON needs_you (resolved_at) WHERE resolved_at IS NULL;
+
+-- Controlled test tenant used by the forms layer. Nothing here ever reaches a real employer.
+CREATE TABLE IF NOT EXISTS test_ats_submissions (
+  id               BIGSERIAL PRIMARY KEY,
+  confirmation_id  TEXT NOT NULL UNIQUE,
+  job_id           TEXT,
+  user_key         TEXT,
+  payload          JSONB NOT NULL,
+  received_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);

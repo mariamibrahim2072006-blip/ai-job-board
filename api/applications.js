@@ -1,4 +1,4 @@
-import { setApplicationStatus, listApplications, applicationHistory, STATUSES, TRANSITIONS } from '../lib/store.js';
+import { setApplicationStatus, listApplications, applicationHistory, requestSubmit, STATUSES, TRANSITIONS } from '../lib/store.js';
 import { hasDb } from '../lib/db.js';
 
 // GET  /api/applications?user_key=...            -> every application for that user
@@ -21,6 +21,11 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
       const userKey = String(body.user_key || '').slice(0, 80);
+      if (body.action === 'submit') {
+        if (!userKey || !body.job_id) { res.status(400).json({ error: 'user_key and job_id are required' }); return; }
+        res.status(200).json(await requestSubmit({ jobId: String(body.job_id), userKey }));
+        return;
+      }
       if (!userKey || !body.job_id || !body.status) { res.status(400).json({ error: 'user_key, job_id and status are required' }); return; }
       const out = await setApplicationStatus({
         jobId: String(body.job_id), userKey, status: String(body.status),

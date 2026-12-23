@@ -1,4 +1,4 @@
-const state = { feed: null, jobs: [], apps: new Map(), q: '', source: '', method: '', sort: 'score', onlyApplied: false, transitions: {} };
+const state = { feed: null, jobs: [], apps: new Map(), needs: [], q: '', source: '', method: '', sort: 'score', onlyApplied: false, statusFilter: '', transitions: {} };
 const KEY_STORE = 'jobboard.user_key';
 const userKey = (() => {
   let k = localStorage.getItem(KEY_STORE);
@@ -29,10 +29,89 @@ async function loadFeed() {
   return api('/api/jobs?limit=120');
 }
 
+async function loadNeeds() {
+  const data = await api('/api/needs-you?user_key=' + encodeURIComponent(userKey));
+  state.needs = data.items || [];
+}
+
 async function loadApplications() {
   const data = await api('/api/applications?user_key=' + encodeURIComponent(userKey));
   state.apps = new Map((data.applications || []).map((a) => [a.job_id, a]));
   state.transitions = data.transitions || {};
+}
+
+async function submitApplication(job) {
+  const jobId = job.id;
+  const isTestTenant = job.ats === 'test-ats';
+  const out = isTestTenant
+    ? await api('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job_id: jobId, user_key: userKey }),
+      }).catch((err) => ({ status: 'error', detail: err.message }))
+    : await api('/api/applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job_id: jobId, user_key: userKey, action: 'submit' }),
+      });
+  await loadApplications();
+  await loadNeeds();
+  render();
+  if (out.submitted) {
+    alert('Real submission accepted by the test tenant. Confirmation: ' + out.confirmation_id);
+  } else if (out.status === 'needs_you' || out.reason === 'needs_you') {
+    document.getElementById('needs-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else if (out.reason) {
+    alert(out.detail && out.detail.message ? out.detail.message : (out.detail || out.reason));
+  }
+}
+
+async function answerField(item, value, host) {
+  if (!value.trim()) return;
+  await api('/api/answers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_key: userKey, field_key: item.field_key, value, provenance: 'user_typed', source_ref: 'dashboard' }),
+  });
+  await loadNeeds();
+  render();
+}
+
+function renderApps() {
+  const list = $('apps-list');
+  list.replaceChildren();
+  const rows = [...state.apps.values()];
+  $('apps-count').textContent = rows.length;
+  if (!rows.length) { list.append(el('p', 'muted', 'No applications tracked yet. Use "Submit application" or "track as…" on a job.')); return; }
+  rows.slice(0, 8).forEach((a) => {
+    const row = el('div', 'app-row');
+    row.append(el('div', 't', a.title || a.job_id));
+    const s = el('div', 's ' + a.status, STATUS_LABEL[a.status] || a.status);
+    row.append(s);
+    list.append(row);
+  });
+}
+
+function renderNeeds() {
+  const list = $('needs-list');
+  list.replaceChildren();
+  $('needs-count').textContent = state.needs.length;
+  if (!state.needs.length) {
+    list.append(el('p', 'muted', 'Nothing waiting on you.'));
+    return;
+  }
+  state.needs.forEach((item) => {
+    const box = el('div', 'need');
+    box.append(el('div', 'q', item.question));
+    box.append(el('div', 'jobline', `${item.title} · ${item.company || ''}`));
+    const input = el('input');
+    input.placeholder = item.field_key === 'cv_link' ? 'https://…' : 'type your answer';
+    const btn = el('button', null, 'Save answer');
+    btn.type = 'button';
+    btn.addEventListener('click', () => answerField(item, input.value, box));
+    box.append(input, btn);
+    list.append(box);
+  });
 }
 
 async function setStatus(jobId, status) {
@@ -86,6 +165,7 @@ function visibleJobs() {
     if (state.source && !(j.sources || [j.source]).includes(state.source)) return false;
     if (state.method && j.method !== state.method) return false;
     if (state.onlyApplied && !state.apps.has(j.id)) return false;
+    if (state.statusFilter && (state.apps.get(j.id) || {}).status !== state.statusFilter) return false;
     if (!q) return true;
     return `${j.title} ${j.company} ${j.location} ${(j.tags || []).join(' ')} ${(j.matched || []).join(' ')}`.toLowerCase().includes(q);
   });
@@ -151,6 +231,13 @@ function jobCard(job) {
     });
     actions.append(sel);
   }
+  const submitBtn = el('button', 'mini submit', job.ats === 'test-ats' ? 'Submit to test ATS' : 'Submit application');
+  submitBtn.type = 'button';
+  submitBtn.addEventListener('click', async () => {
+    submitBtn.disabled = true;
+    try { await submitApplication(job); } catch (err) { submitBtn.disabled = false; alert(err.message); }
+  });
+  actions.append(submitBtn);
   const histBtn = el('button', 'mini', 'history');
   histBtn.type = 'button';
   histBtn.addEventListener('click', () => showHistory(job.id, card));
@@ -177,6 +264,8 @@ function buildDigest() {
 
 function render() {
   renderStats();
+  renderNeeds();
+  renderApps();
   const list = visibleJobs();
   const box = $('jobs'); box.replaceChildren();
   list.slice(0, 60).forEach((j) => box.append(jobCard(j)));
@@ -189,6 +278,7 @@ async function boot() {
     state.feed = await loadFeed();
     state.jobs = state.feed.jobs || [];
     await loadApplications();
+    await loadNeeds();
     render();
   } catch (err) {
     $('status-dot').className = 'dot bad';
@@ -201,6 +291,7 @@ $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); })
 $('source').addEventListener('change', (e) => { state.source = e.target.value; render(); });
 $('method').addEventListener('change', (e) => { state.method = e.target.value; render(); });
 $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+$('statusFilter').addEventListener('change', (e) => { state.statusFilter = e.target.value; render(); });
 $('onlyApplied').addEventListener('change', (e) => { state.onlyApplied = e.target.checked; render(); });
 $('refresh').addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = 'Refreshing…'; await boot(); e.target.disabled = false; e.target.textContent = 'Refresh'; });
 $('copy').addEventListener('click', async () => {
