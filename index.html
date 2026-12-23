@@ -32,7 +32,7 @@
     <div class="stat"><span class="stat-num" id="s-unique">—</span><span class="stat-label">unique after dedupe</span></div>
     <div class="stat"><span class="stat-num" id="s-sources">—</span><span class="stat-label">live sources</span></div>
     <div class="stat"><span class="stat-num" id="s-applied">0</span><span class="stat-label">marked applied</span></div>
-    <div class="stat"><span class="stat-num" id="s-took">—</span><span class="stat-label">fetch time</span></div>
+    <div class="stat"><span class="stat-num" id="s-email">—</span><span class="stat-label">apply by email</span></div>
   </section>
 
   <section class="controls">
@@ -60,7 +60,7 @@
     <aside class="side">
       <div class="card">
         <h2>Telegram digest</h2>
-        <p class="muted">Every hour the pipeline rebuilds this feed and pushes the top 8 to the channel, with the apply route for each job.</p>
+        <p class="muted">Each scheduled refresh rebuilds this feed and pushes the top 8 jobs to the Telegram channel, with the apply route for each one.</p>
         <pre id="digest" class="digest">—</pre>
         <button id="copy" class="btn" type="button">Copy digest text</button>
         <p class="tiny">Same text the bot sends via <code>/api/refresh</code>.</p>

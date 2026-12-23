@@ -39,8 +39,8 @@ function renderStats() {
   $('s-unique').textContent = f.total_unique ?? f.jobs.length;
   $('s-sources').textContent = f.sources.filter((s) => s.ok).length + '/' + f.sources.length;
   $('s-applied').textContent = applied.size;
-  $('s-took').textContent = f.took_ms ? f.took_ms + ' ms' : '—';
-  $('updated').textContent = 'updated ' + ago(f.generated_at);
+  $('s-email').textContent = f.jobs.filter((j) => j.method === 'email').length;
+  $('updated').textContent = 'updated ' + ago(f.generated_at) + (f.took_ms ? ' · ' + f.took_ms + ' ms' : '');
   $('status-dot').className = 'dot ' + (f.sources.some((s) => s.ok) ? 'ok' : 'bad');
 
   const row = $('sources-row');
