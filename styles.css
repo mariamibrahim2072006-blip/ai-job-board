@@ -102,3 +102,12 @@ code{background:#0a1220;border:1px solid var(--line);border-radius:5px;padding:1
   .job h3{font-size:15px}
   .score b{font-size:18px}
 }
+
+.badge.status{color:#cfe0ff;border-color:#2c3a63;background:#0e1526}
+.badge.status.needs_you{color:#ffd79a;border-color:#5a441f;background:#20180a}
+.badge.status.submitted,.badge.status.acknowledged,.badge.status.filled{color:#9ff5d6;border-color:#1d5a48;background:#0c1f19}
+.badge.status.rejected{color:#ffb3b3;border-color:#5c2626;background:#1b1010}
+.status-select{background:#0f1a2d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:12.5px;cursor:pointer}
+.history{margin-top:12px;border-top:1px dashed #1b2740;padding-top:9px;font-size:12px;color:var(--muted)}
+.hitem{padding:2px 0}
+.hitem b{color:var(--text);font-weight:600}

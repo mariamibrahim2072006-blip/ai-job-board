@@ -8,5 +8,10 @@
     "dev": "node scripts/dev-server.js",
     "feed": "node scripts/build-feed.js"
   },
-  "engines": { "node": "22.x" }
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
 }
