@@ -16,31 +16,32 @@
       <span class="mark">▲</span>
       <div>
         <h1>AI Job Board</h1>
-        <p class="brand-sub" dir="rtl">جمع الوظائف من مواقع مختلفة · ترتيبها · إرسالها على تيليجرام</p>
+        <p class="brand-sub" data-i18n="brand.sub"></p>
       </div>
     </div>
     <div class="topbar-actions">
       <span id="who" class="who"></span>
-      <a href="./admin.html" class="btn ghost" id="admin-link">Admin</a>
-      <button id="profile-btn" class="btn ghost" type="button">Profile &amp; CV</button>
-      <button id="signout" class="btn ghost" type="button">Sign out</button>
+      <button id="lang-toggle" class="btn ghost lang-toggle" type="button" data-lang-toggle></button>
+      <a href="./admin.html" class="btn ghost" id="admin-link" data-i18n="nav.admin"></a>
+      <button id="profile-btn" class="btn ghost" type="button" data-i18n="nav.profile"></button>
+      <button id="signout" class="btn ghost" type="button" data-i18n="nav.signout"></button>
       <span id="status-dot" class="dot" title="feed status"></span>
       <span id="updated" class="updated">loading…</span>
-      <button id="refresh" class="btn ghost" type="button">Refresh</button>
+      <button id="refresh" class="btn ghost" type="button" data-i18n="nav.refresh"></button>
     </div>
   </div>
 </header>
 
 <section id="auth" class="wrap auth-wrap" hidden>
   <div class="auth-card">
-    <h2>Sign in to your job workspace</h2>
-    <p class="muted">Your applications, answers and status history belong to your account only.</p>
-    <label>Email</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
-    <label>Password</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="at least 8 characters" />
-    <label>Name <span class="muted">(sign up only)</span></label><input id="auth-name" type="text" autocomplete="name" placeholder="your name" />
+    <h2 data-i18n="auth.title"></h2>
+    <p class="muted" data-i18n="auth.lead"></p>
+    <label data-i18n="auth.email"></label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
+    <label data-i18n="auth.password"></label><input id="auth-password" type="password" autocomplete="current-password" placeholder="at least 8 characters" />
+    <label><span data-i18n="auth.name"></span> <span class="muted" data-i18n="auth.nameHint"></span></label><input id="auth-name" type="text" autocomplete="name" placeholder="your name" />
     <div class="auth-actions">
-      <button id="auth-login" class="btn" type="button">Sign in</button>
-      <button id="auth-signup" class="btn ghost" type="button">Create account</button>
+      <button id="auth-login" class="btn" type="button" data-i18n="auth.login"></button>
+      <button id="auth-signup" class="btn ghost" type="button" data-i18n="auth.signup"></button>
     </div>
     <p id="auth-msg" class="auth-msg" hidden></p>
   </div>
@@ -48,57 +49,57 @@
 
 <section class="wrap" id="profile-panel" hidden>
   <div class="card profile-card">
-    <h2>Profile &amp; CV</h2>
-    <p class="muted">Paste your CV or upload a .txt/.md file. Only what your CV says is stored, and every generated line is traced back to it.</p>
-    <textarea id="cv-text" rows="8" placeholder="Paste your CV text here…"></textarea>
+    <h2 data-i18n="profile.title"></h2>
+    <p class="muted" data-i18n="profile.lead"></p>
+    <textarea id="cv-text" rows="8" placeholder="Paste your CV text here…" data-i18n-ph="profile.placeholder"></textarea>
     <div class="row-actions" style="margin-top:10px">
       <input id="cv-file" type="file" accept=".txt,.md,text/plain" class="mini" />
-      <button id="cv-parse" class="btn" type="button">Parse CV</button>
-      <button id="profile-close" class="btn ghost" type="button">Close</button>
+      <button id="cv-parse" class="btn" type="button" data-i18n="profile.parse"></button>
+      <button id="profile-close" class="btn ghost" type="button" data-i18n="profile.close"></button>
     </div>
     <p id="cv-msg" class="muted" style="margin-top:10px"></p>
     <div id="profile-fields" class="fields"></div>
     <div id="tailor-out" hidden>
-      <h3 id="tailor-title">Tailored documents</h3>
+      <h3 id="tailor-title" data-i18n="profile.tailored"></h3>
       <pre id="tailor-cv" class="doc"></pre>
       <pre id="tailor-letter" class="doc"></pre>
-      <details><summary class="muted">Where each line came from</summary><div id="tailor-trace" class="trace"></div></details>
+      <details><summary class="muted" data-i18n="profile.trace"></summary><div id="tailor-trace" class="trace"></div></details>
     </div>
   </div>
 </section>
 
 <main class="wrap" id="app-main" hidden>
   <section class="stats" id="stats">
-    <div class="stat"><span class="stat-num" id="s-jobs">—</span><span class="stat-label">jobs in feed</span></div>
-    <div class="stat"><span class="stat-num" id="s-unique">—</span><span class="stat-label">unique after dedupe</span></div>
-    <div class="stat"><span class="stat-num" id="s-sources">—</span><span class="stat-label">live sources</span></div>
-    <div class="stat"><span class="stat-num" id="s-applied">0</span><span class="stat-label">marked applied</span></div>
-    <div class="stat"><span class="stat-num" id="s-email">—</span><span class="stat-label">apply by email</span></div>
+    <div class="stat"><span class="stat-num" id="s-jobs">—</span><span class="stat-label" data-i18n="stat.jobs"></span></div>
+    <div class="stat"><span class="stat-num" id="s-unique">—</span><span class="stat-label" data-i18n="stat.unique"></span></div>
+    <div class="stat"><span class="stat-num" id="s-sources">—</span><span class="stat-label" data-i18n="stat.sources"></span></div>
+    <div class="stat"><span class="stat-num" id="s-applied">0</span><span class="stat-label" data-i18n="stat.applied"></span></div>
+    <div class="stat"><span class="stat-num" id="s-email">—</span><span class="stat-label" data-i18n="stat.email"></span></div>
   </section>
 
   <section class="controls">
-    <input id="q" type="search" placeholder="Search title, company, keyword…" autocomplete="off" />
-    <select id="source"><option value="">All sources</option></select>
+    <input id="q" type="search" placeholder="Search title, company, keyword…" data-i18n-ph="filter.search" autocomplete="off" />
+    <select id="source"><option value="" data-i18n="filter.allSources"></option></select>
     <select id="method">
-      <option value="">Any apply route</option>
-      <option value="email">Apply by email</option>
-      <option value="form">Application form</option>
+      <option value="" data-i18n="filter.anyRoute"></option>
+      <option value="email" data-i18n="filter.byEmail"></option>
+      <option value="form" data-i18n="filter.byForm"></option>
     </select>
     <select id="statusFilter">
-      <option value="">Any status</option>
-      <option value="needs_you">Needs you</option>
-      <option value="submitted">Submitted</option>
-      <option value="acknowledged">Acknowledged</option>
-      <option value="interview">Interview</option>
-      <option value="queued">Queued</option>
-      <option value="filled">Filled</option>
-      <option value="rejected">Rejected</option>
+      <option value="" data-i18n="filter.anyStatus"></option>
+      <option value="needs_you" data-i18n="state.needs_you"></option>
+      <option value="submitted" data-i18n="state.submitted"></option>
+      <option value="acknowledged" data-i18n="state.acknowledged"></option>
+      <option value="interview" data-i18n="state.interview"></option>
+      <option value="queued" data-i18n="state.queued"></option>
+      <option value="filled" data-i18n="state.filled"></option>
+      <option value="rejected" data-i18n="state.rejected"></option>
     </select>
     <select id="sort">
-      <option value="score">Best match</option>
-      <option value="new">Newest</option>
+      <option value="score" data-i18n="filter.best"></option>
+      <option value="new" data-i18n="filter.newest"></option>
     </select>
-    <label class="toggle"><input type="checkbox" id="onlyApplied" /> applied only</label>
+    <label class="toggle"><input type="checkbox" id="onlyApplied" /> <span data-i18n="filter.onlyApplied"></span></label>
   </section>
 
   <section class="sources-row" id="sources-row"></section>
@@ -106,48 +107,42 @@
   <section class="layout">
     <div>
       <div class="section-head">
-        <h2>Latest matches</h2>
-        <span class="section-note">ranked for your profile</span>
+        <h2 data-i18n="section.matches"></h2>
+        <span class="section-note" data-i18n="section.matchesNote"></span>
       </div>
       <div id="jobs" class="jobs"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-      <p id="empty" class="empty" hidden>No jobs match these filters.</p>
+      <p id="empty" class="empty" data-i18n="empty.none" hidden></p>
     </div>
     <aside class="side">
       <div class="card" id="apps-card">
-        <h2>My applications <span id="apps-count" class="pill">0</span></h2>
+        <h2><span data-i18n="apps.title"></span> <span id="apps-count" class="pill">0</span></h2>
         <div id="apps-list" class="needs"></div>
       </div>
       <div class="card" id="needs-card">
-        <h2>Needs you <span id="needs-count" class="pill">0</span></h2>
-        <p class="muted">Only you can answer these. Nothing is sent to an employer until every field has a real answer with its source recorded.</p>
+        <h2><span data-i18n="needs.title"></span> <span id="needs-count" class="pill">0</span></h2>
+        <p class="muted" data-i18n="needs.lead"></p>
         <div id="needs-list" class="needs"></div>
       </div>
       <div class="card">
-        <h2>Telegram digest</h2>
-        <p class="muted">Each scheduled refresh rebuilds this feed and pushes the top 8 jobs to the Telegram channel, with the apply route for each one.</p>
+        <h2 data-i18n="digest.title"></h2>
+        <p class="muted" data-i18n="digest.lead"></p>
         <pre id="digest" class="digest">—</pre>
-        <button id="copy" class="btn" type="button">Copy digest text</button>
-        <p class="tiny">Same text the bot sends via <code>/api/refresh</code>.</p>
+        <button id="copy" class="btn" type="button" data-i18n="digest.copy"></button>
+        <p class="tiny"><span data-i18n="digest.note"></span></p>
       </div>
       <div class="card">
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li><b>Pull</b> 5 public job APIs in parallel</li>
-          <li><b>Normalize</b> title, company, location, link, posted date</li>
-          <li><b>Dedupe</b> same job across sources</li>
-          <li><b>Rank</b> keyword score + seniority fit + location fit</li>
-          <li><b>Route</b> detect apply-by-email vs application form</li>
-          <li><b>Deliver</b> hourly Telegram digest + this page</li>
-        </ol>
+        <h2 data-i18n="how.title"></h2>
+        <ol class="steps" id="steps"></ol>
       </div>
     </aside>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <span>Sources: Remotive · Arbeitnow · Jobicy · Himalayas · RemoteOK — each job links back to its source listing.</span>
+  <span data-i18n="foot.sources"></span>
 </footer>
 
-<script src="./app.js?v=14"></script>
+<script src="./i18n.js?v=1"></script>
+<script src="./app.js?v=15"></script>
 </body>
 </html>

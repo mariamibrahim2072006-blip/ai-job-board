@@ -3,14 +3,16 @@ const state = { feed: null, jobs: [], apps: new Map(), needs: [], user: null, q:
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const ago = (iso) => {
-  if (!iso) return 'date unknown';
-  const d = new Date(iso); if (isNaN(d)) return 'date unknown';
+  const ar = window.I18N && window.I18N.lang === 'ar';
+  if (!iso) return ar ? 'تاريخ غير معروف' : 'date unknown';
+  const d = new Date(iso); if (isNaN(d)) return ar ? 'تاريخ غير معروف' : 'date unknown';
   const h = (Date.now() - d.getTime()) / 3600000;
-  if (h < 1) return 'just now';
-  if (h < 24) return `${Math.round(h)}h ago`;
-  return `${Math.round(h / 24)}d ago`;
+  if (h < 1) return ar ? 'الآن' : 'just now';
+  if (h < 24) return ar ? `قبل ${Math.round(h)} ساعة` : `${Math.round(h)}h ago`;
+  return ar ? `قبل ${Math.round(h / 24)} يوم` : `${Math.round(h / 24)}d ago`;
 };
-const STATUS_LABEL = { discovered: 'seen', queued: 'queued', needs_you: 'needs you', filled: 'filled', submitted: 'submitted', acknowledged: 'acknowledged', interview: 'interview', rejected: 'rejected' };
+const t = (k, v) => (window.I18N ? window.I18N.t(k, v) : k);
+const SL = (s) => t('state.' + s);
 
 async function api(path, opts) {
   const res = await fetch(path, opts);
@@ -52,7 +54,7 @@ async function submitApplication(job) {
   await loadNeeds();
   render();
   if (out.submitted) {
-    alert('Real submission accepted by the test tenant. Confirmation: ' + out.confirmation_id);
+    alert(t('alert.submitted', { id: out.confirmation_id }));
   } else if (out.status === 'needs_you' || out.reason === 'needs_you') {
     document.getElementById('needs-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
   } else if (out.reason) {
@@ -76,11 +78,11 @@ function renderApps() {
   list.replaceChildren();
   const rows = [...state.apps.values()];
   $('apps-count').textContent = rows.length;
-  if (!rows.length) { list.append(el('p', 'muted', 'No applications tracked yet. Use "Submit application" or "track as…" on a job.')); return; }
+  if (!rows.length) { list.append(el('p', 'muted', t('apps.empty'))); return; }
   rows.slice(0, 8).forEach((a) => {
     const row = el('div', 'app-row');
     row.append(el('div', 't', a.title || a.job_id));
-    const s = el('div', 's ' + a.status, STATUS_LABEL[a.status] || a.status);
+    const s = el('div', 's ' + a.status, SL(a.status));
     row.append(s);
     list.append(row);
   });
@@ -91,7 +93,7 @@ function renderNeeds() {
   list.replaceChildren();
   $('needs-count').textContent = state.needs.length;
   if (!state.needs.length) {
-    list.append(el('p', 'muted', 'Nothing waiting on you.'));
+    list.append(el('p', 'muted', t('needs.empty')));
     return;
   }
   state.needs.forEach((item) => {
@@ -99,8 +101,8 @@ function renderNeeds() {
     box.append(el('div', 'q', item.question));
     box.append(el('div', 'jobline', `${item.title} · ${item.company || ''}`));
     const input = el('input');
-    input.placeholder = item.field_key === 'cv_link' ? 'https://…' : 'type your answer';
-    const btn = el('button', null, 'Save answer');
+    input.placeholder = item.field_key === 'cv_link' ? 'https://…' : t('needs.placeholder');
+    const btn = el('button', null, t('needs.save'));
     btn.type = 'button';
     btn.addEventListener('click', () => answerField(item, input.value, box));
     box.append(input, btn);
@@ -138,7 +140,7 @@ function renderStats() {
   $('s-sources').textContent = f.sources.filter((s) => s.ok).length + '/' + f.sources.length;
   $('s-applied').textContent = state.apps.size;
   $('s-email').textContent = f.email_jobs ?? f.jobs.filter((j) => j.method === 'email').length;
-  $('updated').textContent = 'updated ' + ago(f.generated_at);
+  $('updated').textContent = t('status.updated', { ago: ago(f.generated_at) });
   $('status-dot').className = 'dot ' + (f.sources.some((s) => s.ok) ? 'ok' : 'bad');
   const row = $('sources-row'); row.replaceChildren();
   for (const s of f.sources) {
@@ -148,7 +150,7 @@ function renderStats() {
     row.append(chip);
   }
   const sel = $('source'); const cur = sel.value;
-  sel.replaceChildren(new Option('All sources', ''));
+  sel.replaceChildren(new Option(t('filter.allSources'), ''));
   [...new Set(state.feed.jobs.flatMap((j) => j.sources || [j.source]))].sort().forEach((n) => sel.append(new Option(n, n)));
   sel.value = cur;
 }
@@ -174,20 +176,20 @@ function jobCard(job) {
   const head = el('div', 'job-head');
   const left = el('div');
   const h3 = el('h3');
-  const a = el('a', null, job.title || 'Untitled role');
+  const a = el('a', null, job.title || t('job.untitled'));
   a.href = job.url; a.target = '_blank'; a.rel = 'noopener nofollow';
   h3.append(a); left.append(h3);
   const meta = el('div', 'job-meta');
-  [job.company || 'Unknown company', '·', job.location || 'Remote', '·', ago(job.posted_at)].forEach((t) => meta.append(el('span', null, t)));
+  [job.company || t('job.unknownCompany'), '·', job.location || t('job.remote'), '·', ago(job.posted_at)].forEach((part) => meta.append(el('span', null, part)));
   left.append(meta);
   const score = el('div', 'score');
   score.append(el('b', null, String(job.score)));
-  score.append(el('span', null, 'match'));
+  score.append(el('span', null, t('job.match')));
   head.append(left, score);
   card.append(head);
 
   const badges = el('div', 'badges');
-  if (app) badges.append(el('span', 'badge status ' + app.status, STATUS_LABEL[app.status] || app.status));
+  if (app) badges.append(el('span', 'badge status ' + app.status, SL(app.status)));
   if (job.seniority === 'junior') badges.append(el('span', 'badge junior', 'junior / entry'));
   if (job.seniority === 'senior') badges.append(el('span', 'badge senior', 'senior level'));
   for (const src of job.sources || [job.source]) badges.append(el('span', 'badge src', src));
@@ -199,16 +201,16 @@ function jobCard(job) {
   const foot = el('div', 'job-foot');
   const route = el('div', 'apply');
   if (job.method === 'email') {
-    route.append(el('span', 'badge email', 'apply by email'), document.createTextNode(' '), el('b', null, job.email || ''));
+    route.append(el('span', 'badge email', t('job.applyByEmail')), document.createTextNode(' '), el('b', null, job.email || ''));
   } else if (job.method === 'form') {
-    route.append(el('span', 'badge form', 'application form'), document.createTextNode(' '), el('b', null, job.ats || 'on the job page'));
+    route.append(el('span', 'badge form', t('job.applicationForm')), document.createTextNode(' '), el('b', null, job.ats || t('job.onJobPage')));
   } else {
-    route.append(el('span', 'badge', 'open listing'));
+    route.append(el('span', 'badge', t('job.openListing')));
   }
   foot.append(route);
 
   const actions = el('div', 'row-actions');
-  const applyBtn = el('a', 'mini', job.method === 'email' ? 'Email CV' : 'Apply');
+  const applyBtn = el('a', 'mini', job.method === 'email' ? t('job.emailCv') : t('job.apply'));
   applyBtn.href = job.method === 'email' ? `mailto:${job.email}?subject=${encodeURIComponent('Application: ' + job.title)}` : job.url;
   if (job.method !== 'email') { applyBtn.target = '_blank'; applyBtn.rel = 'noopener nofollow'; }
   actions.append(applyBtn);
@@ -216,8 +218,8 @@ function jobCard(job) {
   const next = app ? (state.transitions[app.status] || []) : ['submitted', 'queued'];
   if (next.length) {
     const sel = el('select', 'mini status-select');
-    sel.append(new Option(app ? 'move to…' : 'track as…', ''));
-    next.forEach((s) => sel.append(new Option(STATUS_LABEL[s] || s, s)));
+    sel.append(new Option(t('job.moveTo'), ''));
+    next.forEach((s) => sel.append(new Option(SL(s), s)));
     sel.addEventListener('change', async (e) => {
       if (!e.target.value) return;
       sel.disabled = true;
@@ -225,18 +227,18 @@ function jobCard(job) {
     });
     actions.append(sel);
   }
-  const submitBtn = el('button', 'mini submit', job.ats === 'test-ats' ? 'Submit to test ATS' : 'Submit application');
+  const submitBtn = el('button', 'mini submit', job.ats === 'test-ats' ? t('job.submitTest') : t('job.submit'));
   submitBtn.type = 'button';
   submitBtn.addEventListener('click', async () => {
     submitBtn.disabled = true;
     try { await submitApplication(job); } catch (err) { submitBtn.disabled = false; alert(err.message); }
   });
   actions.append(submitBtn);
-  const tailorBtn = el('button', 'mini', 'Tailor CV');
+  const tailorBtn = el('button', 'mini', t('job.tailor'));
   tailorBtn.type = 'button';
   tailorBtn.addEventListener('click', () => tailorFor(job.id));
   actions.append(tailorBtn);
-  const histBtn = el('button', 'mini', 'history');
+  const histBtn = el('button', 'mini', t('job.history'));
   histBtn.type = 'button';
   histBtn.addEventListener('click', () => showHistory(job.id, card));
   actions.append(histBtn);
@@ -248,22 +250,39 @@ function jobCard(job) {
 function buildDigest() {
   const top = visibleJobs().slice(0, 8);
   const live = state.feed.sources.filter((s) => s.ok).length;
-  const lines = ['وظائف جديدة النهاردة — AI Job Board',
-    `${state.feed.jobs.length} وظيفة متطابقة من ${live} مصادر`, ''];
+  const ar = window.I18N && window.I18N.lang === 'ar';
+  const lines = ['AI Job Board — ' + (ar ? 'وظائف جديدة' : 'new jobs'),
+    t('digest.line', { jobs: state.feed.jobs.length, sources: live }), ''];
   top.forEach((j, i) => {
-    const route = j.method === 'email' ? `apply by email: ${j.email}` : (j.method === 'form' ? 'application form' : 'open listing');
+    const route = j.method === 'email' ? t('digest.applyEmail', { email: j.email })
+      : (j.method === 'form' ? t('digest.formRoute') : t('digest.listingRoute'));
     lines.push(`${i + 1}. ${j.title}`);
-    lines.push(`   ${j.company || '—'} · ${j.location || 'Remote'} · match ${j.score}`);
+    lines.push(`   ${j.company || t('common.dash')} · ${j.location || t('job.remote')} · ${t('digest.match', { score: j.score })}`);
     lines.push(`   ${route} · ${j.url}`);
     lines.push('');
   });
   return lines.join('\n');
 }
 
+function renderSteps() {
+  const box = $('steps');
+  if (!box) return;
+  box.replaceChildren();
+  ['how.pull', 'how.normalize', 'how.dedupe', 'how.rank', 'how.route', 'how.deliver'].forEach((key) => {
+    const li = document.createElement('li');
+    li.textContent = t(key);
+    box.append(li);
+  });
+}
+
+// the language toggle calls this so nothing built in script keeps the old language
+window.rerenderForLang = () => { renderSteps(); if (state.user) render(); };
+
 function render() {
   renderStats();
   renderNeeds();
   renderApps();
+  renderSteps();
   const list = visibleJobs();
   const box = $('jobs'); box.replaceChildren();
   list.slice(0, 60).forEach((j) => box.append(jobCard(j)));
@@ -296,8 +315,8 @@ async function boot() {
   } catch (err) {
     if (String(err.message).includes('sign in')) { renderAuth(); return; }
     $('status-dot').className = 'dot bad';
-    $('updated').textContent = 'feed unavailable';
-    $('jobs').replaceChildren(el('p', 'empty', 'Could not load the feed: ' + err.message));
+    $('updated').textContent = t('status.unavailable');
+    $('jobs').replaceChildren(el('p', 'empty', t('empty.feed', { err: err.message })));
   }
 }
 
@@ -338,14 +357,14 @@ async function loadProfileFields() {
 
 async function parseCv() {
   const text = $('cv-text').value.trim();
-  if (!text) { $('cv-msg').textContent = 'Paste the CV text or choose a file first.'; return; }
-  $('cv-msg').textContent = 'Parsing…';
+  if (!text) { $('cv-msg').textContent = t('profile.needText'); return; }
+  $('cv-msg').textContent = t('profile.parsing');
   try {
     const out = await api('/api/profile', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ cv_text: text }),
     });
-    $('cv-msg').textContent = 'Parsed and stored: ' + (out.stored || []).join(', ');
+    $('cv-msg').textContent = t('profile.parsed', { fields: (out.stored || []).join(', ') });
     await loadProfileFields();
   } catch (err) { $('cv-msg').textContent = err.message; }
 }
@@ -353,7 +372,7 @@ async function parseCv() {
 async function tailorFor(jobId) {
   showProfile();
   $('tailor-out').hidden = false;
-  $('tailor-title').textContent = 'Tailored documents — building…';
+  $('tailor-title').textContent = t('profile.building');
   try {
     const out = await api('/api/profile', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -370,10 +389,10 @@ async function tailorFor(jobId) {
       trace.append(row);
     });
     if ((out.missing || []).length) {
-      const warn = el('div', 'auth-msg', 'Missing from your profile, so left out: ' + out.missing.join(', '));
+      const warn = el('div', 'auth-msg', t('profile.missing', { fields: out.missing.join(', ') }));
       trace.append(warn);
     }
-  } catch (err) { $('tailor-title').textContent = 'Could not build documents: ' + err.message; }
+  } catch (err) { $('tailor-title').textContent = t('profile.failed', { err: err.message }); }
 }
 
 $('profile-btn').addEventListener('click', () => {
@@ -403,11 +422,11 @@ $('method').addEventListener('change', (e) => { state.method = e.target.value; r
 $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 $('statusFilter').addEventListener('change', (e) => { state.statusFilter = e.target.value; render(); });
 $('onlyApplied').addEventListener('change', (e) => { state.onlyApplied = e.target.checked; render(); });
-$('refresh').addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = 'Refreshing…'; await boot(); e.target.disabled = false; e.target.textContent = 'Refresh'; });
+$('refresh').addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = t('nav.refreshing'); await boot(); e.target.disabled = false; e.target.textContent = t('nav.refresh'); });
 $('copy').addEventListener('click', async () => {
   const btn = $('copy');
-  try { await navigator.clipboard.writeText(buildDigest()); btn.textContent = 'Copied ✓'; } catch { btn.textContent = 'Copy failed'; }
-  setTimeout(() => { btn.textContent = 'Copy digest text'; }, 1600);
+  try { await navigator.clipboard.writeText(buildDigest()); btn.textContent = t('digest.copied'); } catch { btn.textContent = t('digest.copyFailed'); }
+  setTimeout(() => { btn.textContent = t('digest.copy'); }, 1600);
 });
 
 boot();

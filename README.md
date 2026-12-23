@@ -141,6 +141,14 @@ npx serve .                            # static preview
 
 Secrets live only in the deployment environment. No `.env` is committed.
 
+## Languages
+
+The interface runs in English and Arabic. A button in the header switches language in place, sets
+the document to right-to-left for Arabic, and remembers the choice in `localStorage`. Every string
+lives in `i18n.js`; job titles, company names and the source names stay in their original language,
+as do the stack and product names. Arabic mode mirrors the stat band, filters, cards, badges, action
+rows, side panels and the admin tables, and the numeric columns stay right-aligned.
+
 ## Design
 
 The interface is light and open: white surfaces, one rounded stat band, bordered cards with

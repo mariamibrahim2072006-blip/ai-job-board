@@ -23,21 +23,25 @@
 <div class="admin-wrap">
   <div class="brand" style="margin-bottom:18px">
     <span class="mark">▲</span>
-    <div><h1>Pipeline admin</h1><p class="brand-sub">source health · collector runs · applications by status</p></div>
+    <div><h1 data-i18n="admin.title"></h1><p class="brand-sub" data-i18n="admin.lead"></p></div>
+    <button class="btn ghost lang-toggle" type="button" data-lang-toggle style="margin-inline-start:auto"></button>
   </div>
   <div id="alerts"></div>
   <div class="stats" id="stats"></div>
   <div class="grid2" style="margin-top:18px">
-    <div class="card"><h2>Sources</h2><div id="sources"></div></div>
-    <div class="card"><h2>Applications by status</h2><div id="bystatus"></div></div>
+    <div class="card"><h2 data-i18n="admin.sourcesTitle"></h2><div id="sources"></div></div>
+    <div class="card"><h2 data-i18n="admin.byStatus"></h2><div id="bystatus"></div></div>
   </div>
-  <div class="card" style="margin-top:16px"><h2>Collector runs</h2><div id="runs"></div></div>
-  <p class="tiny">Data from <code>/api/status?admin=1</code>. Alerts fire when a source has consecutive failures or a stored error.</p>
+  <div class="card" style="margin-top:16px"><h2 data-i18n="admin.runsTitle"></h2><div id="runs"></div></div>
+  <p class="tiny"><span data-i18n="admin.note"></span></p>
 </div>
+<script src="./i18n.js?v=1"></script>
 <script>
+const t = (k, v) => (window.I18N ? window.I18N.t(k, v) : k);
+const SL = (s) => t('state.' + s);
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
-const when = (s) => s ? new Date(s).toLocaleString() : '—';
+const when = (s) => s ? new Date(s).toLocaleString(window.I18N && window.I18N.lang === 'ar' ? 'ar-EG-u-nu-latn' : undefined) : t('common.dash');
 // copy the header text onto each cell so the table can stack into readable rows on a phone
 const labelRows = (table) => {
   const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
@@ -46,25 +50,27 @@ const labelRows = (table) => {
   });
 };
 
+window.rerenderForLang = () => { if (window.I18N) load(); };
+
 async function load() {
   const res = await fetch('/api/status?admin=1');
   const data = await res.json();
-  if (!res.ok) { $('alerts').append(el('div', 'alert', data.error || 'could not load')); return; }
+  if (!res.ok) { $('alerts').append(el('div', 'alert', data.error || t('admin.loadFailed'))); return; }
 
   $('alerts').replaceChildren();
   if ((data.alerts || []).length) {
     const box = el('div', 'alert');
-    box.textContent = 'Source failing: ' + data.alerts.map((a) => `${a.source} (${a.failures} consecutive, ${a.last_error || ''})`).join(' · ');
+    box.textContent = t('admin.failing', { list: data.alerts.map((a) => `${a.source} (${a.failures}, ${a.last_error || ''})`).join(' · ') });
     $('alerts').append(box);
   }
 
   const s = $('stats'); s.replaceChildren();
-  [['jobs stored', data.counts.total], ['apply by email', data.counts.email], ['sources', data.sources.length], ['runs recorded', (data.runs || []).length]].forEach(([label, value]) => {
+  [[t('admin.jobsStored'), data.counts.total], [t('admin.email'), data.counts.email], [t('admin.sources'), data.sources.length], [t('admin.runs'), (data.runs || []).length]].forEach(([label, value]) => {
     const d = el('div', 'stat'); d.append(el('span', 'stat-num', String(value)), el('span', 'stat-label', label)); s.append(d);
   });
 
   const st = el('table');
-  st.innerHTML = '<thead><tr><th>Source</th><th>Last ok</th><th>Jobs</th><th>Failures</th><th>Last error</th></tr></thead>';
+  st.innerHTML = '<thead><tr><th>' + t('admin.col.source') + '</th><th>' + t('admin.col.lastOk') + '</th><th>' + t('admin.col.jobs') + '</th><th>' + t('admin.col.failures') + '</th><th>' + t('admin.col.lastError') + '</th></tr></thead>';
   const tb = el('tbody');
   (data.sources || []).forEach((x) => {
     const tr = el('tr');
@@ -78,15 +84,15 @@ async function load() {
   st.append(tb); labelRows(st); $('sources').replaceChildren(st);
 
   const bs = el('table');
-  bs.innerHTML = '<thead><tr><th>Status</th><th>Count</th></tr></thead>';
+  bs.innerHTML = '<thead><tr><th>' + t('admin.col.status') + '</th><th>' + t('admin.col.count') + '</th></tr></thead>';
   const bb = el('tbody');
   (data.applications_by_status || []).forEach((r) => {
-    const tr = el('tr'); tr.append(el('td', null, r.status), el('td', null, String(r.n))); bb.append(tr);
+    const tr = el('tr'); tr.append(el('td', null, SL(r.status)), el('td', null, String(r.n))); bb.append(tr);
   });
   bs.append(bb); labelRows(bs); $('bystatus').replaceChildren(bs);
 
   const rt = el('table');
-  rt.innerHTML = '<thead><tr><th>Started</th><th>Runner</th><th>Pulled</th><th>Unique</th><th>Stored</th><th>Took</th><th>Failed sources</th></tr></thead>';
+  rt.innerHTML = '<thead><tr><th>' + t('admin.col.started') + '</th><th>' + t('admin.col.runner') + '</th><th>' + t('admin.col.pulled') + '</th><th>' + t('admin.col.unique') + '</th><th>' + t('admin.col.stored') + '</th><th>' + t('admin.col.took') + '</th><th>' + t('admin.col.failed') + '</th></tr></thead>';
   const rb = el('tbody');
   (data.runs || []).forEach((r) => {
     const tr = el('tr');
@@ -97,7 +103,7 @@ async function load() {
     rb.append(tr);
   });
   rt.append(rb); labelRows(rt);
-  if (!(data.runs || []).length) $('runs').replaceChildren(el('p', 'muted', 'No runs recorded yet. Trigger /api/cron to record one.'));
+  if (!(data.runs || []).length) $('runs').replaceChildren(el('p', 'muted', t('admin.noRuns')));
   else $('runs').replaceChildren(rt);
 }
 load();
