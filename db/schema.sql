@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS applications (
   updated_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (job_id, user_key),
   CONSTRAINT applications_status_chk CHECK (status IN
-    ('discovered','queued','needs_you','filled','submitted','acknowledged','rejected'))
+    ('discovered','queued','needs_you','filled','submitted','acknowledged','interview','rejected'))
 );
 CREATE INDEX IF NOT EXISTS applications_user_idx ON applications (user_key, status);
 

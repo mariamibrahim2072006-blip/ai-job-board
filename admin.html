@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Job Board — pipeline admin</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="./fonts.css?v=1" />
 <link rel="stylesheet" href="./styles.css?v=11" />
 <style>
@@ -37,6 +38,13 @@
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 const when = (s) => s ? new Date(s).toLocaleString() : '—';
+// copy the header text onto each cell so the table can stack into readable rows on a phone
+const labelRows = (table) => {
+  const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+  table.querySelectorAll('tbody tr').forEach((tr) => {
+    [...tr.children].forEach((td, i) => { if (heads[i]) td.dataset.label = heads[i]; });
+  });
+};
 
 async function load() {
   const res = await fetch('/api/status?admin=1');
@@ -67,7 +75,7 @@ async function load() {
     tr.append(el('td', x.last_error ? 'bad' : null, x.last_error || '—'));
     tb.append(tr);
   });
-  st.append(tb); $('sources').replaceChildren(st);
+  st.append(tb); labelRows(st); $('sources').replaceChildren(st);
 
   const bs = el('table');
   bs.innerHTML = '<thead><tr><th>Status</th><th>Count</th></tr></thead>';
@@ -75,7 +83,7 @@ async function load() {
   (data.applications_by_status || []).forEach((r) => {
     const tr = el('tr'); tr.append(el('td', null, r.status), el('td', null, String(r.n))); bb.append(tr);
   });
-  bs.append(bb); $('bystatus').replaceChildren(bs);
+  bs.append(bb); labelRows(bs); $('bystatus').replaceChildren(bs);
 
   const rt = el('table');
   rt.innerHTML = '<thead><tr><th>Started</th><th>Runner</th><th>Pulled</th><th>Unique</th><th>Stored</th><th>Took</th><th>Failed sources</th></tr></thead>';
@@ -88,7 +96,7 @@ async function load() {
       el('td', (r.failed_sources || []).length ? 'bad' : null, (r.failed_sources || []).join(', ') || '—'));
     rb.append(tr);
   });
-  rt.append(rb);
+  rt.append(rb); labelRows(rt);
   if (!(data.runs || []).length) $('runs').replaceChildren(el('p', 'muted', 'No runs recorded yet. Trigger /api/cron to record one.'));
   else $('runs').replaceChildren(rt);
 }
