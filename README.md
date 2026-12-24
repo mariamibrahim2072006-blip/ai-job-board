@@ -141,6 +141,28 @@ npx serve .                            # static preview
 
 Secrets live only in the deployment environment. No `.env` is committed.
 
+## The assistant
+
+There is an assistant in the dashboard, and it is **switched off by default**. With no credential it
+says so and sends nothing anywhere; it never falls back to canned answers.
+
+When a credential is set (`AI_API_KEY`, or `GROQ_API_KEY`, with optional `AI_BASE_URL` and `AI_MODEL`
+for any OpenAI-compatible free provider) it can:
+
+- explain why a job fits the profile, from the job text and the profile fields,
+- draft an answer to a needs-you question as editable text - it never submits anything,
+- summarise what the tailored CV and letter changed and why,
+- answer questions about the pipeline.
+
+**What leaves the app is small and named.** Contact details (email, phone, links) and salary
+expectations are never sent; the prompt builders in `lib/ai.js` return the exact list of fields they
+send, and the interface prints that list above the answer. The pipeline question sends only job
+titles and statuses. Prompts are instructed to use only the given facts and to say what is missing
+rather than invent experience.
+
+Turning it on for real candidate data is a decision for the account owner, not a default: the
+deployment ships with no key, and the demo account's data is placeholder content.
+
 ## Languages
 
 The interface runs in English and Arabic. A button in the header switches language in place, sets

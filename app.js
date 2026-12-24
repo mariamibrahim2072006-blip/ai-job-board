@@ -105,7 +105,11 @@ function renderNeeds() {
     const btn = el('button', null, t('needs.save'));
     btn.type = 'button';
     btn.addEventListener('click', () => answerField(item, input.value, box));
-    box.append(input, btn);
+    const draft = el('button', null, t('ai.draft'));
+    draft.type = 'button';
+    draft.className = 'draft';
+    draft.addEventListener('click', () => draftAnswer(item, input));
+    box.append(input, btn, draft);
     list.append(box);
   });
 }
@@ -191,6 +195,8 @@ function jobCard(job) {
   const badges = el('div', 'badges');
   if (app) badges.append(el('span', 'badge status ' + app.status, SL(app.status)));
   if (job.seniority === 'junior') badges.append(el('span', 'badge junior', 'junior / entry'));
+  if (job.eligibility === 'yes') badges.append(el('span', 'badge egypt', t('job.egyptYes')));
+  if (job.eligibility === 'no') badges.append(el('span', 'badge locked', t('job.egyptNo')));
   if (job.seniority === 'senior') badges.append(el('span', 'badge senior', 'senior level'));
   for (const src of job.sources || [job.source]) badges.append(el('span', 'badge src', src));
   if (job.employment) badges.append(el('span', 'badge', job.employment));
@@ -238,6 +244,10 @@ function jobCard(job) {
   tailorBtn.type = 'button';
   tailorBtn.addEventListener('click', () => tailorFor(job.id));
   actions.append(tailorBtn);
+  const explainBtn = el('button', 'mini', t('ai.explain'));
+  explainBtn.type = 'button';
+  explainBtn.addEventListener('click', () => explainMatch(job, card));
+  actions.append(explainBtn);
   const histBtn = el('button', 'mini', t('job.history'));
   histBtn.type = 'button';
   histBtn.addEventListener('click', () => showHistory(job.id, card));
@@ -264,6 +274,82 @@ function buildDigest() {
   return lines.join('\n');
 }
 
+
+// ---- assistant -----------------------------------------------------------
+state.ai = { configured: false, sends: [] };
+
+async function aiCall(kind, payload = {}) {
+  return api('/api/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'ai', kind, lang: (window.I18N && window.I18N.lang) || 'en', ...payload }),
+  });
+}
+
+function renderAssistant() {
+  const stateLine = $('ai-state');
+  const box = $('ai-ask');
+  const sends = $('ai-sends');
+  if (!stateLine) return;
+  if (state.ai.configured) {
+    stateLine.textContent = t('ai.lead');
+    box.hidden = false;
+    sends.textContent = t('ai.sends', { fields: t('ai.pipelineSends') });
+  } else {
+    stateLine.textContent = t('ai.notConfigured');
+    box.hidden = true;
+    sends.textContent = '';
+  }
+}
+
+function showAiAnswer(text) {
+  const out = $('ai-answer');
+  out.hidden = false;
+  out.textContent = text;
+}
+
+async function askPipeline() {
+  const q = $('ai-question').value.trim();
+  if (!q) return;
+  const btn = $('ai-send');
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = t('ai.sending');
+  try {
+    const out = await aiCall('ask_pipeline', { question: q });
+    showAiAnswer(out.text);
+  } catch (err) {
+    showAiAnswer(t('ai.error', { err: err.message }));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+async function explainMatch(job, card) {
+  let box = card.querySelector('.ai-answer');
+  if (!box) { box = el('div', 'ai-answer'); card.append(box); }
+  box.hidden = false;
+  box.textContent = t('ai.sending');
+  try {
+    const out = await aiCall('explain_match', { job_id: job.id });
+    box.textContent = out.text;
+  } catch (err) {
+    box.textContent = t('ai.error', { err: err.message });
+  }
+}
+
+async function draftAnswer(item, input) {
+  input.placeholder = t('ai.sending');
+  try {
+    const out = await aiCall('draft_answer', { question: item.question, job_id: item.job_id });
+    input.value = out.text;
+    input.placeholder = t('needs.placeholder');
+  } catch (err) {
+    input.placeholder = t('ai.error', { err: err.message });
+  }
+}
+
 function renderSteps() {
   const box = $('steps');
   if (!box) return;
@@ -276,7 +362,7 @@ function renderSteps() {
 }
 
 // the language toggle calls this so nothing built in script keeps the old language
-window.rerenderForLang = () => { renderSteps(); if (state.user) render(); };
+window.rerenderForLang = () => { renderSteps(); renderAssistant(); if (state.user) render(); };
 
 function render() {
   renderStats();
@@ -311,6 +397,7 @@ async function boot() {
     state.jobs = state.feed.jobs || [];
     await loadApplications();
     await loadNeeds();
+    await loadProfileFields();
     render();
   } catch (err) {
     if (String(err.message).includes('sign in')) { renderAuth(); return; }
@@ -346,6 +433,8 @@ function showProfile() {
 
 async function loadProfileFields() {
   const data = await api('/api/profile');
+  state.ai = { configured: !!(data.ai && data.ai.configured), sends: [] };
+  renderAssistant();
   const box = $('profile-fields');
   box.replaceChildren();
   (data.answers || []).forEach((a) => {
@@ -403,10 +492,33 @@ $('profile-btn').addEventListener('click', () => {
 });
 $('profile-close').addEventListener('click', () => { $('profile-panel').hidden = true; $('app-main').hidden = false; });
 $('cv-parse').addEventListener('click', parseCv);
+const toBase64 = async (file) => {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = '';
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  return btoa(binary);
+};
+
 $('cv-file').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  $('cv-text').value = await file.text();
+  const name = (file.name || '').toLowerCase();
+  const isBinary = !/\.(txt|md|markdown)$/.test(name);
+  if (!isBinary) { $('cv-text').value = await file.text(); $('cv-msg').textContent = ''; return; }
+  $('cv-msg').textContent = t('profile.reading');
+  try {
+    const out = await api('/api/profile', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file_name: file.name, file_base64: await toBase64(file) }),
+    });
+    let msg = t('profile.fileRead', { kind: String(out.kind || '').toUpperCase(), chars: out.chars, fields: (out.stored || []).join(', ') || t('common.dash') });
+    if (out.unread && out.unread.length) msg += ' ' + t('profile.fileUnread', { fields: out.unread.join(', ') });
+    $('cv-msg').textContent = msg;
+    showProfile();
+  } catch (err) {
+    $('cv-msg').textContent = t('profile.fileFailed', { err: err.message });
+  }
 });
 
 $('auth-login').addEventListener('click', () => authAction('login'));
@@ -422,11 +534,15 @@ $('method').addEventListener('change', (e) => { state.method = e.target.value; r
 $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 $('statusFilter').addEventListener('change', (e) => { state.statusFilter = e.target.value; render(); });
 $('onlyApplied').addEventListener('change', (e) => { state.onlyApplied = e.target.checked; render(); });
-$('refresh').addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = t('nav.refreshing'); await boot(); e.target.disabled = false; e.target.textContent = t('nav.refresh'); });
+$('refresh').addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = t('nav.refreshing'); await $('ai-send').addEventListener('click', askPipeline);
+
+boot(); e.target.disabled = false; e.target.textContent = t('nav.refresh'); });
 $('copy').addEventListener('click', async () => {
   const btn = $('copy');
   try { await navigator.clipboard.writeText(buildDigest()); btn.textContent = t('digest.copied'); } catch { btn.textContent = t('digest.copyFailed'); }
   setTimeout(() => { btn.textContent = t('digest.copy'); }, 1600);
 });
+
+$('ai-send').addEventListener('click', askPipeline);
 
 boot();

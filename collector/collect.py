@@ -62,6 +62,21 @@ def fetch_json(url):
     raise RuntimeError(f"{url} failed after {MAX_ATTEMPTS} attempts: {last}")
 
 
+def fetch_text(url):
+    last = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.read().decode("utf-8", "replace")
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as exc:
+            last = exc
+            if attempt == MAX_ATTEMPTS:
+                break
+            time.sleep(BASE_BACKOFF * (2 ** (attempt - 1)) + random.random() * 0.5)
+    raise RuntimeError(f"{url} failed after {MAX_ATTEMPTS} attempts: {last}")
+
+
 def strip_html(html):
     if not html:
         return ""
@@ -261,8 +276,62 @@ def src_remoteok():
     return out
 
 
+def src_workingnomads():
+    """Public JSON feed of remote roles; each role names the region it hires in."""
+    data = fetch_json("https://www.workingnomads.com/api/exposed_jobs/")
+    out = []
+    for j in data if isinstance(data, list) else []:
+        if not isinstance(j, dict) or not j.get("title") or not j.get("url"):
+            continue
+        m = re.search(r"/job/go/(\d+)", str(j.get("url")))
+        jid = m.group(1) if m else re.sub(r"[^a-z0-9]+", "-", str(j.get("url")))[-40:]
+        out.append({
+            "id": f"workingnomads-{jid}", "title": str(j.get("title")).strip(),
+            "company": (j.get("company_name") or "").strip(),
+            "location": (j.get("location") or "Remote").strip(),
+            "remote": True, "url": j.get("url"), "posted_at": iso(j.get("pub_date")),
+            "source": "WorkingNomads", "sources": ["WorkingNomads"],
+            "tags": [t.strip() for t in str(j.get("tags") or "").split(",") if t.strip()][:15],
+            "employment": "", "salary": "",
+            "description": strip_html(j.get("description"))[:6000],
+        })
+    return out
+
+
+def src_weworkremotely():
+    """Public RSS for front-end roles; every item carries its region and country."""
+    xml = fetch_text("https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss")
+    out = []
+    for item in re.findall(r"<item[\s\S]*?</item>", xml, re.I):
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>([\s\S]*?)</{name}>", item, re.I)
+            if not m:
+                return ""
+            v = re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())
+            return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v)).strip()
+        full = tag("title")
+        company, _, role = full.partition(":")
+        role = role.strip() if role else full
+        region, country = tag("region"), tag("country")
+        link = (tag("link") or tag("guid")).split("?")[0]
+        if not role or not link:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^https?://[^/]+/", "", link))[:80]
+        out.append({
+            "id": f"wwr-{slug}", "title": role, "company": company.strip(),
+            "location": " · ".join([x for x in [region, country] if x]) or "Remote",
+            "remote": True, "url": link, "posted_at": iso(tag("pubDate")),
+            "source": "WeWorkRemotely", "sources": ["WeWorkRemotely"],
+            "tags": [t for t in [tag("category"), tag("type")] if t][:15],
+            "employment": tag("type"), "salary": "",
+            "description": strip_html(tag("description"))[:6000],
+        })
+    return out
+
+
 SOURCES = [("Remotive", src_remotive), ("Arbeitnow", src_arbeitnow), ("Jobicy", src_jobicy),
-           ("Himalayas", src_himalayas), ("RemoteOK", src_remoteok)]
+           ("Himalayas", src_himalayas), ("RemoteOK", src_remoteok),
+           ("WorkingNomads", src_workingnomads), ("WeWorkRemotely", src_weworkremotely)]
 
 
 def run(dry_run=False, api_base=None, token=None):

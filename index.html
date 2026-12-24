@@ -53,7 +53,7 @@
     <p class="muted" data-i18n="profile.lead"></p>
     <textarea id="cv-text" rows="8" placeholder="Paste your CV text here…" data-i18n-ph="profile.placeholder"></textarea>
     <div class="row-actions" style="margin-top:10px">
-      <input id="cv-file" type="file" accept=".txt,.md,text/plain" class="mini" />
+      <input id="cv-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="mini" />
       <button id="cv-parse" class="btn" type="button" data-i18n="profile.parse"></button>
       <button id="profile-close" class="btn ghost" type="button" data-i18n="profile.close"></button>
     </div>
@@ -122,6 +122,16 @@
         <h2><span data-i18n="needs.title"></span> <span id="needs-count" class="pill">0</span></h2>
         <p class="muted" data-i18n="needs.lead"></p>
         <div id="needs-list" class="needs"></div>
+      </div>
+      <div class="card" id="ai-card">
+        <h2 data-i18n="ai.title"></h2>
+        <p class="muted" id="ai-state"></p>
+        <div id="ai-ask" hidden>
+          <textarea id="ai-question" rows="2" data-i18n-ph="ai.placeholder"></textarea>
+          <button id="ai-send" class="btn" type="button" data-i18n="ai.ask"></button>
+        </div>
+        <p class="tiny" id="ai-sends"></p>
+        <div id="ai-answer" class="ai-answer" hidden></div>
       </div>
       <div class="card">
         <h2 data-i18n="digest.title"></h2>

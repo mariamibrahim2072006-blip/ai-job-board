@@ -1,6 +1,7 @@
 import { listJobs, jobCounts, listSources } from '../lib/store.js';
 import { hasDb } from '../lib/db.js';
 import { ingest } from '../lib/collect.js';
+import { egyptEligibility } from '../lib/rank.js';
 
 // GET /api/jobs?limit=80&method=email&source=Remotive&q=react
 // Reads the stored feed. If the table is still empty it runs one collector pass first.
@@ -33,6 +34,7 @@ export default async function handler(req, res) {
         posted_at: j.posted_at, source: j.source, sources: j.sources, tags: j.tags, employment: j.employment,
         salary: j.salary, score: j.score, matched: j.matched, seniority: j.seniority,
         method: j.apply_method, email: j.apply_email, ats: j.ats,
+        eligibility: egyptEligibility({ location: j.location }),
       })),
     });
   } catch (err) {
