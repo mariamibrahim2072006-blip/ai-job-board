@@ -380,6 +380,11 @@ function renderAuth(message) {
   const box = $('auth');
   box.hidden = false;
   $('app-main').hidden = true;
+  // signed out: the workspace controls have nothing to act on, so they step out of the way
+  ['admin-link', 'profile-btn', 'signout', 'refresh', 'updated', 'status-dot', 'who'].forEach((id) => {
+    const node = $(id);
+    if (node) node.hidden = true;
+  });
   if (message) $('auth-msg').textContent = message;
   $('auth-msg').hidden = !message;
 }
@@ -390,6 +395,7 @@ async function boot() {
     state.user = who.user;
     if (!state.user) { $('signout').hidden = true; $('who').hidden = true; renderAuth(); return; }
     $('signout').hidden = false; $('who').hidden = false;
+    ['admin-link', 'profile-btn', 'refresh', 'updated', 'status-dot'].forEach((id) => { const node = $(id); if (node) node.hidden = false; });
     $('auth').hidden = true;
     $('app-main').hidden = false;
     $('who').textContent = state.user.email;
@@ -521,6 +527,18 @@ $('cv-file').addEventListener('change', async (e) => {
   }
 });
 
+$('auth-demo').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    await api('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'demo' }) });
+    await boot();
+  } catch (err) {
+    btn.disabled = false;
+    $('auth-msg').hidden = false;
+    $('auth-msg').textContent = t('auth.demoFailed', { err: err.message });
+  }
+});
 $('auth-login').addEventListener('click', () => authAction('login'));
 $('auth-signup').addEventListener('click', () => authAction('signup'));
 $('signout').addEventListener('click', async () => {
